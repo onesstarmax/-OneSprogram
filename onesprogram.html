@@ -1,0 +1,5313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>OneSprogram - Programming Languages</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Reliable visibility for each lesson panel */
+        .python-learning, .javascript-learning, .c-learning, .cpp-learning { display: none !important; }
+        .python-learning.active, .javascript-learning.active, .c-learning.active, .cpp-learning.active { display: block !important; }
+        /* Independent Ethical Hacking lesson visibility */
+        .security-learning {
+            display: none;
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 30px;
+        }
+
+        /* =========================
+           LANGUAGE LESSON SECTIONS
+           ========================= */
+
+        .python-learning,
+        .javascript-learning,
+        .c-learning,
+        .cpp-learning {
+            display: none;
+            margin-top: 40px;
+        }
+
+        .python-learning.active,
+        .javascript-learning.active,
+        .c-learning.active,
+        .cpp-learning.active {
+            display: block;
+        }
+
+        /* =========================
+           LANGUAGE CARDS
+           ========================= */
+
+        .language-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .language-card {
+            padding: 25px;
+            border-radius: 15px;
+            background: #f5f5f5;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .language-card .icon {
+            font-size: 45px;
+        }
+
+        .language-card h3 {
+            font-size: 25px;
+        }
+
+        .language-card p {
+            line-height: 1.6;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #222;
+            color: white;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            opacity: 0.8;
+        }
+
+        /* =========================
+           LESSON CONTENT
+           ========================= */
+
+        .python-learning,
+        .javascript-learning,
+        .c-learning,
+        .cpp-learning {
+            padding: 30px;
+            margin: 30px auto;
+            max-width: 1000px;
+        }
+
+        .python-card,
+        .js-card,
+        .c-card,
+        .cpp-card {
+            background: #f5f5f5;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 12px;
+        }
+
+        pre {
+            background: #1e1e1e;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        code {
+            font-family: monospace;
+        }
+
+        .copy-button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .search-box {
+            width: 90%;
+            max-width: 600px;
+            padding: 13px;
+            margin: 20px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .back-button {
+            margin-bottom: 20px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        details {
+            background: #f5f5f5;
+            margin: 12px 0;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Screenshot-matched OneSprogram home layout */
+        body {
+            background: #f3f5f9 !important;
+            color: #293640;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        body > nav {
+            width: min(950px, calc(100% - 40px));
+            min-height: 155px;
+            box-sizing: border-box;
+            margin: 64px auto 0;
+            padding: 35px 76px;
+            background: #111827 !important;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 25px;
+            flex-wrap: wrap;
+            border-radius: 0;
+        }
+        body > nav h2 {
+            color: #1768c7 !important;
+            font-size: 30px;
+            margin: 0;
+            padding: 25px 0 20px;
+            border-bottom: 2px solid #1768c7;
+            white-space: nowrap;
+        }
+        body > nav .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        body > nav .nav-links a {
+            color: #fff !important;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            padding: 8px 2px;
+        }
+        body > nav .nav-links a:hover { color: #60a5fa !important; }
+        #home.hero {
+            width: min(950px, calc(100% - 40px));
+            box-sizing: border-box;
+            margin: 8px auto 0;
+            padding: 0;
+            background: transparent !important;
+            text-align: left;
+            min-height: 190px;
+        }
+        #home.hero h1 {
+            color: #1768c7 !important;
+            text-align: center;
+            font-size: 32px;
+            margin: 8px 0 45px;
+        }
+        #home.hero p {
+            margin: 0 0 28px;
+            text-align: left;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        #home.hero .main-button {
+            display: inline-block;
+            margin: 0;
+        }
+        #languages {
+            width: min(950px, calc(100% - 40px));
+            box-sizing: border-box;
+            margin: 48px auto 40px;
+            padding: 0;
+        }
+        #languages > h2 {
+            color: #1768c7 !important;
+            text-align: center;
+            font-size: 32px;
+            margin: 0 0 10px;
+            padding: 0 0 18px;
+            border-bottom: 2px solid #1768c7;
+        }
+        #languages > .section-description {
+            margin: 12px 0 24px;
+            text-align: left;
+        }
+        #languages .language-container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        #languages .language-card {
+            background: #f7f7f7;
+            border-radius: 16px;
+            box-shadow: 0 4px 18px rgba(0,0,0,.07);
+            text-align: center;
+        }
+        @media (max-width: 760px) {
+            body > nav { padding: 25px; justify-content: center; }
+            body > nav h2 { font-size: 25px; }
+            #languages .language-container { grid-template-columns: 1fr; }
+            #home.hero h1, #languages > h2 { font-size: 27px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVIGATION
+         ========================= -->
+
+    <nav>
+        <h2>💻 OneSprogram</h2>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#languages">Languages</a>
+            <a href="#comments">Comments</a>
+            <a href="#ai-chat">🤖 AI Assistant</a>
+            <a href="#about">About</a>
+            <a href="#ethical-hacking">Ethical Hacking</a>   
+	</div>
+    </nav>
+
+
+    <!-- =========================
+         HOME
+         ========================= -->
+
+    <section id="home" class="hero">
+
+        <h1>
+            Learn Programming Languages 🚀
+        </h1>
+
+        <p>
+            Explore programming languages and start your
+            journey into software development.
+        </p>
+
+        <a href="#languages" class="main-button">
+            Explore Languages
+        </a>
+
+    </section>
+
+
+    <!-- =========================
+         LANGUAGES
+         ========================= -->
+
+    <section id="languages">
+
+        <h2>
+            Programming Languages
+        </h2>
+
+        <p class="section-description">
+            Choose a language and start learning.
+        </p>
+
+
+        <div class="language-container">
+
+
+            <!-- =====================
+                 PYTHON CARD
+                 ===================== -->
+
+            <div class="language-card">
+
+                <div class="icon">
+                    🐍
+                </div>
+
+                <h3>
+                    Python
+                </h3>
+
+                <p>
+                    A beginner-friendly language used for
+                    AI, automation, data science and
+                    web development.
+                </p>
+
+                <button
+                    class="btn"
+                    onclick="openLanguage('python-section')">
+
+                    Learn Python
+
+                </button>
+
+            </div>
+
+
+            <!-- =====================
+                 JAVASCRIPT CARD
+                 ===================== -->
+
+            <div class="language-card">
+
+                <div class="icon">
+                    🌐
+                </div>
+
+                <h3>
+                    JavaScript
+                </h3>
+
+                <p>
+                    A language used to make websites
+                    interactive and build modern
+                    web applications.
+                </p>
+
+                <button
+                    class="btn"
+                    onclick="openLanguage('javascript-section')">
+
+                    Learn JavaScript
+
+                </button>
+
+            </div>
+
+
+            <!-- =====================
+                 C CARD
+                 ===================== -->
+
+            <div class="language-card">
+
+                <div class="icon">
+                    🔵
+                </div>
+
+                <h3>
+                    C
+                </h3>
+
+                <p>
+                    A general-purpose programming language
+                    used for systems, operating systems
+                    and embedded systems.
+                </p>
+                <button
+		     class="btn"
+		     onclick="openLanguage('c-section')">
+
+		     Learn C
+		</button>
+              
+
+            </div>
+
+
+            <!-- =====================
+                 C++ CARD
+                 ===================== -->
+
+            <div class="language-card">
+
+                <div class="icon">
+                    ➕
+                </div>
+
+                <h3>
+                    C++
+                </h3>
+
+                <p>
+                    A high-performance language used for
+                    systems, games, applications and
+                    software development.
+                </p>
+		<button
+		    class="btn"
+		    onclick="openLanguage('cpp-section')">
+
+		    learn c++
+
+		</button>	
+
+	     </div>
+
+
+        </div><!-- end .language-container -->
+    </section><!-- end #languages -->
+   <section id="ethical-hacking" class="ethical-hacking">
+
+    <h2>Ethical Hacking</h2>
+
+    <p>Explore cybersecurity fundamentals and start learning.</p>
+
+    <div class="hacking-box">
+
+        <h3>Choose a Topic</h3>
+
+       <button class="hacking-btn"
+        onclick="openSecurityLesson()">
+         🐧 Linux Security
+         </button>
+
+        <button class="hacking-btn"
+            onclick="alert('Networking lessons coming soon!')">
+            🌐 Networking
+        </button>
+
+        <button class="hacking-btn"
+            onclick="alert('Web Security lessons coming soon!')">
+            🔐 Web Security
+        </button> 
+
+    </div>
+
+</section><!-- end #ethical-hacking -->
+
+<!-- LINUX SECURITY LESSONS -->
+<section id="linux-security-section" class="security-learning" style="display: none;">
+    <button class="back-button" onclick="closeSecurityLesson()">
+        ← Back to Ethical Hacking
+    </button>
+
+    <h2>🐧 Linux Security Course</h2>
+    <p>Learn Linux security fundamentals, system administration, and safe defensive practices.</p>
+
+    <style>
+        .security-learning .security-topic {
+            background: rgba(127, 127, 127, 0.08);
+            border: 1px solid rgba(127, 127, 127, 0.25);
+            border-radius: 12px;
+            padding: 18px;
+            margin: 18px 0;
+        }
+        .security-learning h3 { margin-top: 0; }
+        .security-learning pre {
+            overflow-x: auto;
+            padding: 14px;
+            border-radius: 8px;
+            background: #151a22;
+            color: #e8edf5;
+        }
+        .security-learning code {
+            font-family: Consolas, Monaco, monospace;
+        }
+        .security-learning .security-note {
+            border-left: 4px solid #d69e36;
+            padding: 10px 14px;
+            background: rgba(214, 158, 54, 0.10);
+            border-radius: 5px;
+            margin: 12px 0;
+        }
+        .security-learning .security-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+        }
+        .security-learning .security-table th,
+        .security-learning .security-table td {
+            border: 1px solid rgba(127, 127, 127, 0.35);
+            padding: 9px;
+            text-align: left;
+        }
+    </style>
+
+    <p><strong>Course goal:</strong> understand how to protect a Linux computer, inspect its security settings, and practise safe administration on a computer you own or have permission to manage.</p>
+
+    <div class="security-topic">
+        <h3>1. What is Linux security?</h3>
+        <p>Linux security is the practice of protecting files, user accounts, services, and network connections from unauthorised access or accidental damage. A good starting point is to keep the system updated, use separate user accounts, apply sensible file permissions, and monitor system activity.</p>
+        <ul>
+            <li><strong>Confidentiality:</strong> only authorised people can read information.</li>
+            <li><strong>Integrity:</strong> information is changed only in authorised ways.</li>
+            <li><strong>Availability:</strong> the system and its data remain accessible when needed.</li>
+        </ul>
+    </div>
+
+    <div class="security-topic">
+        <h3>2. Identify your account and computer</h3>
+        <p>These read-only commands help you understand which account is active and what machine you are using.</p>
+        <pre><code>whoami
+id
+hostname
+uname -a
+pwd</code></pre>
+        <p><strong>What they mean:</strong></p>
+        <ul>
+            <li><code>whoami</code> prints your current username.</li>
+            <li><code>id</code> displays your user ID and group memberships.</li>
+            <li><code>hostname</code> displays the computer's host name.</li>
+            <li><code>uname -a</code> displays kernel and system information.</li>
+            <li><code>pwd</code> displays your current directory.</li>
+        </ul>
+        <p><strong>Try it:</strong> run each command in your terminal and note which account you are using.</p>
+    </div>
+
+    <div class="security-topic">
+        <h3>3. Users, groups, and administrator privileges</h3>
+        <p>Linux uses accounts and groups to decide who can access resources. A normal account should be used for everyday work. Administrator tasks should be performed deliberately with <code>sudo</code>.</p>
+        <pre><code>whoami
+groups
+sudo -v</code></pre>
+        <p><code>groups</code> lists the groups your account belongs to. <code>sudo -v</code> checks and refreshes your sudo authentication; it does not change system settings.</p>
+        <div class="security-note"><strong>Important:</strong> do not share your password, and do not run commands with <code>sudo</code> unless you understand what they do. Administrator commands can change or delete important system data.</div>
+    </div>
+
+    <div class="security-topic">
+        <h3>4. File permissions</h3>
+        <p>Linux permissions control whether the owner, group, and other users may read, write, or execute a file.</p>
+        <pre><code>ls -l
+stat notes.txt</code></pre>
+        <p>A permission string such as <code>-rw-r-----</code> can be read as:</p>
+        <ul>
+            <li>First character: file type (<code>-</code> means a regular file).</li>
+            <li>Next three: owner permissions.</li>
+            <li>Next three: group permissions.</li>
+            <li>Last three: permissions for everyone else.</li>
+        </ul>
+        <p><strong>Safe practice example:</strong> create a practice file in your home directory, then make it readable and writable only by your account.</p>
+        <pre><code>cd ~
+touch my-practice-notes.txt
+chmod 600 my-practice-notes.txt
+ls -l my-practice-notes.txt</code></pre>
+        <p><code>chmod 600</code> gives the owner read/write access and removes access for the group and other users. Use this only on your own practice file.</p>
+    </div>
+
+    <div class="security-topic">
+        <h3>5. Keep the system updated</h3>
+        <p>Security updates fix known weaknesses. On Debian-based systems such as Kali Linux, package information can be refreshed and installed packages upgraded with:</p>
+        <pre><code>sudo apt update
+apt list --upgradable</code></pre>
+        <p>After reviewing the available updates, you can upgrade installed packages:</p>
+        <pre><code>sudo apt upgrade</code></pre>
+        <div class="security-note"><strong>Before upgrading:</strong> save your work, ensure you have a reliable internet connection, and read the package manager's summary before confirming. Do not interrupt an upgrade while it is changing packages.</div>
+    </div>
+
+    <div class="security-topic">
+        <h3>6. Check running services</h3>
+        <p>Services are background programs that provide functions such as networking, printing, or remote access. Review what is running and keep only services you actually need.</p>
+        <pre><code>systemctl --type=service --state=running
+systemctl status NetworkManager</code></pre>
+        <p>The first command lists running services. The second shows the status of NetworkManager on systems that use it. A service being active is not automatically a security problem; understand its purpose before changing it.</p>
+    </div>
+
+    <div class="security-topic">
+        <h3>7. Basic firewall awareness</h3>
+        <p>A firewall controls network traffic according to rules. On systems where UFW is installed, you can inspect its status with:</p>
+        <pre><code>sudo ufw status verbose</code></pre>
+        <p>If UFW is not installed, the command may not be available. Learn what services your computer needs before changing firewall rules.</p>
+        <div class="security-note"><strong>Safety warning:</strong> do not enable or change firewall rules on a remote computer unless you know how to preserve the connection. A rule can block the access you are currently using. Practise on your own local test machine.</div>
+    </div>
+
+    <div class="security-topic">
+        <h3>8. Read system logs</h3>
+        <p>Logs help administrators understand system events and diagnose problems. These commands display recent information:</p>
+        <pre><code>journalctl -n 30
+journalctl -p warning -n 30
+last</code></pre>
+        <ul>
+            <li><code>journalctl -n 30</code> shows the latest 30 journal entries.</li>
+            <li><code>journalctl -p warning -n 30</code> shows recent warning-level and more serious entries.</li>
+            <li><code>last</code> displays recorded login sessions, where the system maintains that information.</li>
+        </ul>
+        <p>Logs can contain usernames, device details, and other private information. Do not publish them without checking and removing sensitive details.</p>
+    </div>
+
+    <div class="security-topic">
+        <h3>9. Backups and recovery</h3>
+        <p>A backup is a separate copy of important files. Backups help recover from accidental deletion, device failure, or other problems.</p>
+        <p>For a simple practice backup, create a folder and copy one non-sensitive test file:</p>
+        <pre><code>mkdir -p ~/backup-practice
+cp ~/my-practice-notes.txt ~/backup-practice/</code></pre>
+        <p>Check that the copy exists:</p>
+        <pre><code>ls -l ~/backup-practice/</code></pre>
+        <p>A real backup plan should include more than one copy and at least one copy stored separately from the computer. Test that you can restore files.</p>
+    </div>
+
+    <div class="security-topic">
+        <h3>10. A simple Linux security checklist</h3>
+        <ul>
+            <li>Use a strong, unique password for your account.</li>
+            <li>Lock your screen when stepping away.</li>
+            <li>Install updates from trusted software repositories.</li>
+            <li>Use a normal account for everyday activities.</li>
+            <li>Review file permissions before sharing files.</li>
+            <li>Remove or disable services you do not need, after checking their purpose.</li>
+            <li>Keep backups and test restoring them.</li>
+            <li>Do not run scripts or commands from unknown sources without understanding them.</li>
+        </ul>
+    </div>
+
+    <div class="security-topic">
+        <h3>11. Practice exercise</h3>
+        <p>Complete these tasks on your own Linux computer:</p>
+        <ol>
+            <li>Run <code>whoami</code> and <code>id</code>. Write down what each tells you.</li>
+            <li>Create <code>my-practice-notes.txt</code> in your home directory.</li>
+            <li>Run <code>chmod 600 my-practice-notes.txt</code>, then inspect it with <code>ls -l</code>.</li>
+            <li>Check whether your system has updates with <code>sudo apt update</code> and <code>apt list --upgradable</code>.</li>
+            <li>View recent system messages with <code>journalctl -n 30</code>.</li>
+            <li>Copy your practice file into <code>~/backup-practice</code>.</li>
+        </ol>
+        <p><strong>Reflection:</strong> explain why using a normal account, limiting file permissions, installing updates, and keeping backups improve security.</p>
+    </div>
+
+    <div class="security-topic">
+        <h3>12. Key terms</h3>
+        <table class="security-table">
+            <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+            <tbody>
+                <tr><td>Kernel</td><td>The core of the operating system that manages hardware and system resources.</td></tr>
+                <tr><td>Root</td><td>The Linux superuser account with broad administrative privileges.</td></tr>
+                <tr><td>Permission</td><td>A rule defining who may read, write, or execute a file.</td></tr>
+                <tr><td>Service</td><td>A background program that provides a system function.</td></tr>
+                <tr><td>Firewall</td><td>A system that filters network traffic according to rules.</td></tr>
+                <tr><td>Log</td><td>A record of system or application events.</td></tr>
+                <tr><td>Backup</td><td>A separate copy of data that can be restored if needed.</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p><strong>Next topic:</strong> Networking fundamentals — IP addresses, ports, DNS, and how to inspect your own network configuration safely.</p>
+</section>
+
+<!-- ==================================================
+         PYTHON
+         ================================================== -->
+
+    <section
+        id="python-section"
+        class="python-learning">
+
+        <button
+            class="back-button"
+            onclick="closeLanguages()">
+
+            ← Back to Languages
+
+        </button>
+
+        <h2>
+            🐍 Learn Python
+        </h2>
+
+        <p>
+            Learn Python step by step with simple examples.
+        </p>
+
+
+        <input
+            type="text"
+            id="pythonFilter"
+            class="search-box"
+            placeholder="🔎 Search Python topics..."
+            onkeyup="filterPython()"
+        >
+
+       <!-- PYTHON --!>
+	       <div class = "python card">
+
+	       
+	       <h3>
+	       what is python
+	       </h3>
+	       <p>
+	      
+	      </P>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduction to Python</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #263238;
+            line-height: 1.8;
+            margin: 40px auto;
+            max-width: 1000px;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #1565c0;
+            text-align: center;
+        }
+
+        h2 {
+            color: #1565c0;
+            margin-top: 35px;
+            border-bottom: 2px solid #1565c0;
+            padding-bottom: 8px;
+        }
+
+        h3 {
+            color: #37474f;
+            margin-top: 25px;
+        }
+
+        p {
+            margin-bottom: 18px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            padding-left: 30px;
+        }
+
+        li {
+            margin-bottom: 12px;
+        }
+
+        strong {
+            color: #1565c0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Introduction to Python</h1>
+
+    <p>
+        Python is a high-level, interpreted, interactive and
+        object-oriented scripting language. It is designed to be
+        highly readable and easy to understand. Unlike many other
+        programming languages that use complex punctuation,
+        Python frequently uses English keywords and has fewer
+        syntactical constructions.
+    </p>
+
+    <h2>Characteristics of Python</h2>
+
+    <ul>
+        <li>
+            <strong>Interpreted Language:</strong>
+            Python is processed at runtime by an interpreter.
+            Programs do not need to be manually compiled before
+            execution. This is similar to Perl and PHP.
+        </li>
+
+        <li>
+            <strong>Interactive Language:</strong>
+            Python provides an interactive environment where
+            programmers can enter commands directly into the
+            interpreter and receive immediate results.
+        </li>
+
+        <li>
+            <strong>Object-Oriented Language:</strong>
+            Python supports object-oriented programming, a
+            technique that organizes code by grouping data
+            and related functions into objects.
+        </li>
+
+        <li>
+            <strong>Beginner-Friendly Language:</strong>
+            Python is suitable for beginners and supports the
+            development of different applications, ranging
+            from simple text-processing systems to web browsers
+            and games.
+        </li>
+    </ul>
+
+    <h2>History of Python</h2>
+
+    <p>
+        Python was developed by Guido van Rossum during the
+        late 1980s and early 1990s at the National Research
+        Institute for Mathematics and Computer Science in
+        the Netherlands.
+    </p>
+
+    <p>
+        Python was influenced by several programming languages,
+        including ABC, Modula-3, C, C++, Algol-68, SmallTalk,
+        Unix Shell and other scripting languages.
+    </p>
+
+    <p>
+        Python is copyrighted software. Its source code is
+        distributed under the GNU General Public License (GPL),
+        allowing its use and modification under the license terms.
+    </p>
+
+    <p>
+        Python is maintained by a core development team,
+        while Guido van Rossum has played an important role
+        in directing its progress.
+    </p>
+
+    <h2>Features of Python</h2>
+
+    <ol>
+        <li>
+            <strong>Easy to Learn:</strong>
+            Python has a simple structure, fewer keywords
+            and clearly defined syntax, making it easier
+            for beginners to learn.
+        </li>
+
+        <li>
+            <strong>Easy to Read:</strong>
+            Python code is clearly structured and readable,
+            making it easier for programmers to understand.
+        </li>
+
+        <li>
+            <strong>Easy to Maintain:</strong>
+            Python source code is relatively easy to manage,
+            update and modify.
+        </li>
+
+        <li>
+            <strong>Extensive Standard Library:</strong>
+            Python provides a large collection of libraries
+            that are portable and compatible with UNIX,
+            Windows and Macintosh systems.
+        </li>
+
+        <li>
+            <strong>Interactive Mode:</strong>
+            Python supports interactive testing and debugging
+            by allowing programmers to execute code snippets
+            directly.
+        </li>
+
+        <li>
+            <strong>Portability:</strong>
+            Python can operate on different hardware platforms
+            and operating systems while maintaining a
+            consistent interface.
+        </li>
+
+        <li>
+            <strong>Extensibility:</strong>
+            Low-level modules can be added to the Python
+            interpreter, allowing programmers to extend
+            and customize its functionality.
+        </li>
+
+        <li>
+            <strong>Database Support:</strong>
+            Python provides interfaces for connecting
+            and interacting with major commercial databases.
+        </li>
+
+        <li>
+            <strong>GUI Programming:</strong>
+            Python supports the development of graphical
+            user interface applications using different
+            libraries and window systems, including
+            Windows MFC, Macintosh and X Window System.
+        </li>
+
+        <li>
+            <strong>Scalability:</strong>
+            Python provides better structures and support
+            for developing large applications compared
+            to basic shell scripting.
+        </li>
+    </ol>
+
+    <h2>Additional Features of Python</h2>
+
+    <p>
+        Apart from the features discussed above, Python
+        provides several additional capabilities that
+        make it a flexible programming language.
+    </p>
+
+    <ul>
+        <li>
+            It supports functional, structured and
+            object-oriented programming methods.
+        </li>
+
+        <li>
+            It can be used as a scripting language or
+            compiled into bytecode for building large
+            applications.
+        </li>
+
+        <li>
+            It provides high-level dynamic data types
+            and supports dynamic type checking.
+        </li>
+
+        <li>
+            It supports automatic garbage collection
+            for memory management.
+        </li>
+
+        <li>
+            It can be integrated with C, C++, COM,
+            ActiveX, CORBA and Java.
+        </li>
+    </ul>
+
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Programming Basics</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #263238;
+            line-height: 1.8;
+            margin: 40px auto;
+            max-width: 1000px;
+            padding: 25px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1565c0;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #1565c0;
+            margin-top: 35px;
+            border-bottom: 2px solid #1565c0;
+            padding-bottom: 8px;
+        }
+
+        h3 {
+            color: #37474f;
+            margin-top: 25px;
+        }
+
+        p {
+            text-align: justify;
+            margin-bottom: 18px;
+        }
+
+        li {
+            margin-bottom: 12px;
+        }
+
+        pre {
+            background-color: #263238;
+            color: #ffffff;
+            padding: 18px;
+            border-radius: 8px;
+            overflow-x: auto;
+            line-height: 1.6;
+        }
+
+        code {
+            font-family: Consolas, monospace;
+        }
+
+        .note {
+            background-color: #e3f2fd;
+            border-left: 4px solid #1565c0;
+            padding: 12px 18px;
+            margin: 20px 0;
+        }
+
+        strong {
+            color: #1565c0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Python Programming Basics</h1>
+
+    <h2>First Python Program</h2>
+
+    <p>
+        Python programs can be executed using different
+        programming modes. The two common approaches are
+        interactive mode and script mode.
+    </p>
+
+    <h3>1. Interactive Mode Programming</h3>
+
+    <p>
+        Interactive mode allows a programmer to communicate
+        directly with the Python interpreter. When Python
+        is started without specifying a script file, the
+        interpreter displays a prompt where commands can
+        be entered and executed immediately.
+    </p>
+
+    <p>To start the Python interpreter, enter:</p>
+
+    <pre><code>$ python</code></pre>
+
+    <p>The interpreter may display information similar to:</p>
+
+    <pre><code>Python 2.4.3 (#1, Nov 11 2010, 13:34:43)
+
+[GCC 4.1.2 20080704 (Red Hat 4.1.2-48)] on linux2
+
+Type "help", "copyright", "credits" or "license"
+for more information.
+
+>>></code></pre>
+
+    <p>
+        At the Python prompt, type the following command
+        and press Enter:
+    </p>
+
+    <pre><code>>>> print "Hello, Python!"</code></pre>
+
+    <p>
+        In modern Python versions, the print function
+        requires parentheses. For example:
+    </p>
+
+    <pre><code>>>> print("Hello, Python!")</code></pre>
+
+    <p>The expected output is:</p>
+
+    <pre><code>Hello, Python!</code></pre>
+
+    <h3>2. Script Mode Programming</h3>
+
+    <p>
+        Script mode involves writing Python instructions
+        inside a file and executing that file using the
+        Python interpreter. The interpreter runs the
+        instructions until the program is completed,
+        after which execution stops.
+    </p>
+
+    <p>
+        Python source files normally use the
+        <strong>.py</strong> extension. For example,
+        create a file named <strong>test.py</strong>
+        and enter the following code:
+    </p>
+
+    <pre><code>print("Hello, Python!")</code></pre>
+
+    <p>
+        Assuming Python is properly installed and available
+        through the system PATH, execute the program using:
+    </p>
+
+    <pre><code>$ python test.py</code></pre>
+
+    <p>The output will be:</p>
+
+    <pre><code>Hello, Python!</code></pre>
+
+    <p>
+        Another method of running a Python script is to
+        include an interpreter location at the beginning
+        of the file. This is commonly called a shebang.
+    </p>
+
+    <p>Modify the test.py file as follows:</p>
+
+    <pre><code>#!/usr/bin/python
+
+print("Hello, Python!")</code></pre>
+
+    <p>
+        If the Python interpreter is available at
+        /usr/bin/python, the file can be made executable
+        using the following command:
+    </p>
+
+    <pre><code>$ chmod +x test.py</code></pre>
+
+    <p>After making the file executable, run:</p>
+
+    <pre><code>$ ./test.py</code></pre>
+
+    <p>The expected output is:</p>
+
+    <pre><code>Hello, Python!</code></pre>
+
+    <h2>Python Identifiers</h2>
+
+    <p>
+        Identifiers are names used to represent different
+        elements in a Python program. They can identify
+        variables, functions, classes, modules and other
+        programming objects.
+    </p>
+
+    <p>
+        An identifier must begin with a letter from A to Z,
+        a letter from a to z, or an underscore (_).
+        Additional characters may include letters,
+        underscores and digits from 0 to 9.
+    </p>
+
+    <p>
+        Python does not permit special punctuation symbols
+        such as @, $ and % within identifiers.
+    </p>
+
+    <p>
+        Python is also case-sensitive. This means that
+        names such as <strong>Manpower</strong> and
+        <strong>manpower</strong> are treated as two
+        different identifiers.
+    </p>
+
+    <h3>Naming Rules for Python Identifiers</h3>
+
+    <ol>
+        <li>
+            Class names normally begin with an uppercase
+            letter, while other identifiers commonly
+            start with lowercase letters.
+        </li>
+
+        <li>
+            An identifier beginning with one underscore
+            indicates that it is intended for internal
+            use or is considered non-public.
+        </li>
+
+        <li>
+            An identifier beginning with two underscores
+            activates name mangling in class definitions.
+        </li>
+
+        <li>
+            An identifier ending with two underscores
+            usually represents a special name defined
+            by the Python language.
+        </li>
+    </ol>
+
+    <h2>Reserved Words</h2>
+
+    <p>
+        Reserved words, also known as keywords, are words
+        that have special meanings in Python. They are
+        part of the language syntax and cannot be used
+        as ordinary variable, constant or identifier names.
+    </p>
+
+    <p>
+        The following are examples of keywords from
+        older Python versions:
+    </p>
+
+    <pre><code>and       exec       not
+assert    finally    or
+break     for        pass
+class     from       print
+continue  global     raise
+def       if         return
+del       import     try
+elif      in         while
+else      is         with
+except    lambda     yield</code></pre>
+
+    <p>
+        In modern Python, keywords are not necessarily
+        restricted to lowercase letters, and the keyword
+        list differs from older versions. For example,
+        print is a built-in function in Python 3 rather
+        than a reserved keyword.
+    </p>
+
+    <h2>Lines and Indentation</h2>
+
+    <p>
+        Python uses indentation to organize blocks of
+        code instead of relying on braces, as some other
+        programming languages do.
+    </p>
+
+    <p>
+        Indentation determines which statements belong
+        to a particular function, class, conditional
+        statement or loop. All statements within the
+        same block must maintain consistent indentation.
+    </p>
+
+    <p>For example, the following code is correctly indented:</p>
+
+    <pre><code>if True:
+    print("True")
+else:
+    print("False")</code></pre>
+
+    <p>
+        However, the following example produces an
+        indentation error because the statements
+        are not properly aligned:
+    </p>
+
+    <pre><code>if True:
+print("Answer")
+print("True")
+else:
+print("Answer")
+print("False")</code></pre>
+
+    <p>
+        Therefore, Python treats consecutive statements
+        with the same indentation level as belonging
+        to the same code block.
+    </p>
+
+    <h3>Example of Multiple Statement Blocks</h3>
+
+    <p>
+        The following program demonstrates different
+        blocks of statements using file handling,
+        exception handling, loops and conditional
+        statements.
+    </p>
+
+    <pre><code>#!/usr/bin/python
+
+import sys
+
+file_name = input("Enter filename: ")
+file_finish = "END"
+file_text = ""
+
+try:
+    file = open(file_name, "w")
+
+except IOError:
+    print("There was an error writing to", file_name)
+    sys.exit()
+
+print("Enter '", file_finish, "' when finished")
+
+while file_text != file_finish:
+
+    file_text = input("Enter text: ")
+
+    if file_text == file_finish:
+        file.close()
+        break
+
+    file.write(file_text)
+    file.write("\n")
+
+file.close()
+
+try:
+    file = open(file_name, "r")
+
+except IOError:
+    print("There was an error reading file")
+    sys.exit()
+
+file_text = file.read()
+file.close()
+
+print(file_text)</code></pre>
+
+    <div class="note">
+        <strong>Note:</strong>
+        At this stage, the main objective is to understand
+        how Python organizes different statements into
+        blocks, rather than concentrating on the complete
+        logic of the program.
+    </div>
+
+    <h2>Multi-Line Statements</h2>
+
+    <p>
+        Python statements generally end at the end of
+        a line. However, some instructions may extend
+        across several lines.
+    </p>
+
+    <p>
+        A backslash ( \ ) can be used as a line continuation
+        character to indicate that a statement continues
+        on the following line.
+    </p>
+
+    <p>For example:</p>
+
+    <pre><code>total = item_one + \
+        item_two + \
+        item_three</code></pre>
+
+    <p>
+        When expressions are written inside square brackets
+        [], curly brackets {} or parentheses (), Python
+        automatically recognizes that the statement
+        continues across multiple lines.
+    </p>
+
+    <p>For example:</p>
+
+    <pre><code>days = ['Monday', 'Tuesday', 'Wednesday',
+        'Thursday', 'Friday']</code></pre>
+
+    <h2>Quotation in Python</h2>
+
+    <p>
+        Python supports single quotation marks ('), double
+        quotation marks ("), and triple quotation marks
+        (''' or """) when defining string values.
+    </p>
+
+    <p>
+        The opening and closing quotation marks must
+        match. Triple quotation marks are particularly
+        useful when creating strings that extend across
+        multiple lines.
+    </p>
+
+    <p>Examples of valid string declarations include:</p>
+
+    <pre><code>word = 'word'
+
+sentence = "This is a sentence."
+
+paragraph = """This is a paragraph.
+It is made up of multiple lines
+and sentences."""</code></pre>
+
+    <h2>Comments in Python</h2>
+
+    <p>
+        Comments are explanations written inside a
+        program to help programmers understand the code.
+        They are ignored by the Python interpreter
+        during normal execution.
+    </p>
+
+    <p>
+        A hash symbol (#) is used to begin a single-line
+        comment. Any text following this symbol on
+        that line is treated as a comment, provided
+        it is not inside a string.
+    </p>
+
+    <p>For example:</p>
+
+    <pre><code>#!/usr/bin/python
+
+# First comment
+
+print("Hello, Python!")  # Second comment</code></pre>
+
+    <p>The output will be:</p>
+
+    <pre><code>Hello, Python!</code></pre>
+
+    <p>
+        Comments can also be placed after a programming
+        statement on the same line.
+    </p>
+
+    <pre><code>name = "Madisetti"  # This is a comment</code></pre>
+
+    <h3>Writing Multiple-Line Comments</h3>
+
+    <p>
+        Multiple-line comments can be written by placing
+        the hash symbol at the beginning of each line.
+    </p>
+
+    <pre><code># This is a comment.
+# This is a comment, too.
+# This is a comment, too.
+# I said that already.</code></pre>
+
+    <p>
+        Triple-quoted strings can also be used to write
+        multi-line documentation, although they are
+        technically string literals rather than comments.
+    </p>
+
+    <pre><code>'''
+This is a multiline
+comment-style text.
+'''</code></pre>
+
+    <h2>Using Blank Lines</h2>
+
+    <p>
+        A blank line is a line that contains no executable
+        Python statement. It may contain whitespace or
+        comments, and it is generally ignored by the
+        interpreter.
+    </p>
+
+    <p>
+        Blank lines help improve the organization and
+        readability of Python programs by separating
+        different sections of code.
+    </p>
+
+    <p>
+        During an interactive interpreter session,
+        an empty line can also be used to indicate
+        the end of a multi-line statement.
+    </p>
+
+    <h2>Waiting for the User</h2>
+
+    <p>
+        Python can pause program execution until a user
+        performs an action. This is useful when a
+        programmer wants to keep a console window open
+        until the user is ready to exit.
+    </p>
+
+    <p>For example:</p>
+
+    <pre><code>input("\n\nPress the Enter key to exit.")</code></pre>
+
+    <p>
+        The characters "\n\n" insert two line breaks
+        before displaying the message. The program
+        then waits for the user to press Enter before
+        continuing and terminating.
+    </p>
+
+    <h2>Multiple Statements on a Single Line</h2>
+
+    <p>
+        Python allows multiple simple statements to
+        appear on one line by separating them with
+        semicolons (;).
+    </p>
+
+    <p>
+        This approach is possible as long as the
+        statements do not begin separate code blocks.
+    </p>
+
+    <p>For example:</p>
+
+    <pre><code>import sys; x = 'foo'; sys.stdout.write(x + '\n')</code></pre>
+
+    <h2>Multiple Statement Groups as Suites</h2>
+
+    <p>
+        In Python, a group of statements that forms
+        a single code block is known as a suite.
+        Suites are commonly used with compound
+        statements such as if, while, def and class.
+    </p>
+
+    <p>
+        A compound statement normally begins with
+        a header line containing a keyword and ends
+        with a colon (:). The statements that follow
+        form the body of the suite.
+    </p>
+
+    <p>For example:</p>
+
+    <pre><code>if expression:
+    suite
+
+elif expression:
+    suite
+
+else:
+    suite</code></pre>
+
+    <h2>Command Line Arguments</h2>
+
+    <p>
+        Command-line arguments allow users to provide
+        instructions or options when executing a
+        Python program through a terminal.
+    </p>
+
+    <p>
+        Python provides a help option (-h) that displays
+        information about available commands and
+        execution options.
+    </p>
+
+    <p>To display the help information, enter:</p>
+
+    <pre><code>$ python -h</code></pre>
+
+    <p>The output includes information similar to:</p>
+
+    <pre><code>usage: python [option] ... [-c cmd | -m mod | file | -] [arg] ...
+
+Options and arguments:
+
+-c cmd : program passed in as a string
+-d     : debug output from parser
+-E     : ignore environment variables
+-h     : display this help message and exit
+
+[etc.]</code></pre>
+
+    <p>
+        Programmers can also design Python scripts
+        to accept different command-line options.
+        This makes it possible to control how a program
+        operates directly from the terminal.
+    </p>
+
+    <p>
+        Command-line arguments are an advanced topic
+        and are best studied after understanding the
+        other fundamental concepts of Python programming.
+    </p>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Operators</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #263238;
+            line-height: 1.8;
+            margin: 40px auto;
+            max-width: 1000px;
+            padding: 25px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1565c0;
+            margin-bottom: 35px;
+        }
+
+        h2 {
+            color: #1565c0;
+            margin-top: 40px;
+            border-bottom: 2px solid #1565c0;
+            padding-bottom: 8px;
+        }
+
+        h3 {
+            color: #37474f;
+            margin-top: 25px;
+        }
+
+        p {
+            text-align: justify;
+            margin-bottom: 18px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0 30px;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #cfd8dc;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #1565c0;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #eef3f8;
+        }
+
+        pre {
+            background-color: #263238;
+            color: #ffffff;
+            padding: 18px;
+            border-radius: 8px;
+            overflow-x: auto;
+            line-height: 1.6;
+        }
+
+        code {
+            font-family: Consolas, monospace;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .note {
+            background: #e3f2fd;
+            border-left: 4px solid #1565c0;
+            padding: 12px 18px;
+            margin: 20px 0;
+        }
+
+        .example {
+            background: #e8f5e9;
+            border-left: 4px solid #2e7d32;
+            padding: 12px 18px;
+            margin: 20px 0;
+        }
+
+        strong {
+            color: #1565c0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Python Operators</h1>
+
+    <h2>Introduction to Operators</h2>
+
+    <p>
+        Operators are special symbols or keywords used
+        in programming to perform operations on values
+        and variables. The values on which operators
+        perform their operations are known as operands.
+    </p>
+
+    <p>
+        For example, consider the expression:
+    </p>
+
+    <pre><code>4 + 5 = 9</code></pre>
+
+    <p>
+        In this expression, 4 and 5 are called operands,
+        while the plus sign (+) is the operator used
+        to perform addition.
+    </p>
+
+    <h2>Types of Python Operators</h2>
+
+    <p>
+        Python supports several categories of operators
+        that perform different functions during program
+        execution.
+    </p>
+
+    <ol>
+        <li>Arithmetic Operators</li>
+        <li>Comparison (Relational) Operators</li>
+        <li>Assignment Operators</li>
+        <li>Logical Operators</li>
+        <li>Bitwise Operators</li>
+        <li>Membership Operators</li>
+        <li>Identity Operators</li>
+    </ol>
+
+    <p>
+        The following sections explain each category
+        and demonstrate how the operators work.
+    </p>
+
+    <h2>1. Python Arithmetic Operators</h2>
+
+    <p>
+        Arithmetic operators are used to perform
+        mathematical calculations such as addition,
+        subtraction, multiplication and division.
+    </p>
+
+    <p>
+        Assume that variable <strong>a</strong> contains
+        10 and variable <strong>b</strong> contains 20.
+    </p>
+
+    <pre><code>a = 10
+b = 20</code></pre>
+
+    <table>
+        <tr>
+            <th>Operator</th>
+            <th>Description</th>
+            <th>Example</th>
+        </tr>
+
+        <tr>
+            <td>+ Addition</td>
+            <td>Adds the values on both sides of the operator.</td>
+            <td>a + b = 30</td>
+        </tr>
+
+        <tr>
+            <td>- Subtraction</td>
+            <td>Subtracts the right operand from the left operand.</td>
+            <td>a - b = -10</td>
+        </tr>
+
+        <tr>
+            <td>* Multiplication</td>
+            <td>Multiplies the operands together.</td>
+            <td>a * b = 200</td>
+        </tr>
+
+        <tr>
+            <td>/ Division</td>
+            <td>Divides the left operand by the right operand.</td>
+            <td>b / a = 2.0</td>
+        </tr>
+
+        <tr>
+            <td>% Modulus</td>
+            <td>Returns the remainder after division.</td>
+            <td>b % a = 0</td>
+        </tr>
+
+        <tr>
+            <td>** Exponent</td>
+            <td>Raises the left operand to the power of the right operand.</td>
+            <td>a ** 2 = 100</td>
+        </tr>
+
+        <tr>
+            <td>// Floor Division</td>
+            <td>Returns the quotient rounded down to the nearest integer.</td>
+            <td>9 // 2 = 4</td>
+        </tr>
+    </table>
+
+    <h3>Understanding Floor Division</h3>
+
+    <p>
+        Floor division divides two operands and rounds
+        the result down to the nearest whole number.
+        Unlike ordinary division, it removes the
+        fractional part by rounding towards negative
+        infinity.
+    </p>
+
+    <pre><code>print(9 // 2)       # 4
+print(9.0 // 2.0)   # 4.0
+print(-11 // 3)     # -4
+print(-11.0 // 3)   # -4.0</code></pre>
+
+    <h2>2. Python Comparison Operators</h2>
+
+    <p>
+        Comparison operators are used to compare two
+        values or expressions. They determine the
+        relationship between the operands and return
+        either True or False.
+    </p>
+
+    <p>
+        Assume that variable a holds 10 and variable
+        b holds 20.
+    </p>
+
+    <table>
+        <tr>
+            <th>Operator</th>
+            <th>Description</th>
+            <th>Example</th>
+        </tr>
+
+        <tr>
+            <td>==</td>
+            <td>Checks whether two operands have equal values.</td>
+            <td>a == b → False</td>
+        </tr>
+
+        <tr>
+            <td>!=</td>
+            <td>Checks whether two operands have different values.</td>
+            <td>a != b → True</td>
+        </tr>
+
+        <tr>
+            <td>&gt;</td>
+            <td>Checks whether the left operand is greater than the right operand.</td>
+            <td>a &gt; b → False</td>
+        </tr>
+
+        <tr>
+            <td>&lt;</td>
+            <td>Checks whether the left operand is less than the right operand.</td>
+            <td>a &lt; b → True</td>
+        </tr>
+
+        <tr>
+            <td>&gt;=</td>
+            <td>Checks whether the left operand is greater than or equal to the right operand.</td>
+            <td>a &gt;= b → False</td>
+        </tr>
+
+        <tr>
+            <td>&lt;=</td>
+            <td>Checks whether the left operand is less than or equal to the right operand.</td>
+            <td>a &lt;= b → True</td>
+        </tr>
+    </table>
+
+    <div class="note">
+        <strong>Note:</strong>
+        The older Python 2 operator &lt;&gt; was also
+        used for inequality. In Python 3, use != instead.
+    </div>
+
+    <h2>3. Python Assignment Operators</h2>
+
+    <p>
+        Assignment operators are used to assign values
+        to variables. They can also combine arithmetic
+        operations with assignment.
+    </p>
+
+    <p>
+        Assume that variable a holds 10 and variable
+        b holds 20.
+    </p>
+
+    <table>
+        <tr>
+            <th>Operator</th>
+            <th>Description</th>
+            <th>Example</th>
+        </tr>
+
+        <tr>
+            <td>=</td>
+            <td>Assigns a value to a variable.</td>
+            <td>c = a + b</td>
+        </tr>
+
+        <tr>
+            <td>+=</td>
+            <td>Adds a value to the existing variable value.</td>
+            <td>c += a → c = c + a</td>
+        </tr>
+
+        <tr>
+            <td>-=</td>
+            <td>Subtracts a value from the variable.</td>
+            <td>c -= a → c = c - a</td>
+        </tr>
+
+        <tr>
+            <td>*=</td>
+            <td>Multiplies the variable by another value.</td>
+            <td>c *= a → c = c * a</td>
+        </tr>
+
+        <tr>
+            <td>/=</td>
+            <td>Divides the variable by another value.</td>
+            <td>c /= a → c = c / a</td>
+        </tr>
+
+        <tr>
+            <td>%=</td>
+            <td>Assigns the remainder of a division.</td>
+            <td>c %= a → c = c % a</td>
+        </tr>
+
+        <tr>
+            <td>**=</td>
+            <td>Raises the variable to a specified power.</td>
+            <td>c **= a → c = c ** a</td>
+        </tr>
+
+        <tr>
+            <td>//=</td>
+            <td>Performs floor division and assigns the result.</td>
+            <td>c //= a → c = c // a</td>
+        </tr>
+    </table>
+
+    <h2>4. Python Bitwise Operators</h2>
+
+    <p>
+        Bitwise operators perform operations directly
+        on the binary representation of numbers.
+        They work on individual bits rather than
+        operating on complete numerical values.
+    </p>
+
+    <p>
+        Assume that:
+    </p>
+
+    <pre><code>a = 60
+b = 13</code></pre>
+
+    <p>The binary representations are:</p>
+
+    <pre><code>a = 0011 1100
+b = 0000 1101</code></pre>
+
+    <p>The results of the bitwise operations are:</p>
+
+    <pre><code>a & b = 0000 1100
+a | b = 0011 1101
+a ^ b = 0011 0001
+~a    = ...1100 0011</code></pre>
+
+    <table>
+        <tr>
+            <th>Operator</th>
+            <th>Description</th>
+            <th>Example</th>
+        </tr>
+
+        <tr>
+            <td>&amp; Binary AND</td>
+            <td>Sets a bit to 1 only when both corresponding bits are 1.</td>
+            <td>a &amp; b = 12</td>
+        </tr>
+
+        <tr>
+            <td>| Binary OR</td>
+            <td>Sets a bit to 1 when at least one corresponding bit is 1.</td>
+            <td>a | b = 61</td>
+        </tr>
+
+        <tr>
+            <td>^ Binary XOR</td>
+            <td>Sets a bit to 1 when the corresponding bits are different.</td>
+            <td>a ^ b = 49</td>
+        </tr>
+
+        <tr>
+            <td>~ Binary NOT</td>
+            <td>Reverses the bits of the operand.</td>
+            <td>~a = -61</td>
+        </tr>
+
+        <tr>
+            <td>&lt;&lt; Left Shift</td>
+            <td>Moves the bits to the left by the specified number of positions.</td>
+            <td>a &lt;&lt; 2 = 240</td>
+        </tr>
+
+        <tr>
+            <td>&gt;&gt; Right Shift</td>
+            <td>Moves the bits to the right by the specified number of positions.</td>
+            <td>a &gt;&gt; 2 = 15</td>
+        </tr>
+    </table>
+
+    <h2>5. Python Logical Operators</h2>
+
+    <p>
+        Logical operators are used to combine conditions
+        or reverse their logical results. They are
+        commonly used in decision-making statements
+        and conditional expressions.
+    </p>
+
+    <p>
+        Assume variable a holds 10 and variable b
+        holds 20.
+    </p>
+
+    <table>
+        <tr>
+            <th>Operator</th>
+            <th>Description</th>
+            <th>Example</th>
+        </tr>
+
+        <tr>
+            <td>and</td>
+            <td>Returns True when both conditions are true.</td>
+            <td>a &lt; 20 and b &gt; 10 → True</td>
+        </tr>
+
+        <tr>
+            <td>or</td>
+            <td>Returns True when at least one condition is true.</td>
+            <td>a &gt; 20 or b &gt; 10 → True</td>
+        </tr>
+
+        <tr>
+            <td>not</td>
+            <td>Reverses the logical result of a condition.</td>
+            <td>not(a &gt; b) → True</td>
+        </tr>
+    </table>
+
+    <h2>6. Python Membership Operators</h2>
+
+    <p>
+        Membership operators are used to determine
+        whether a particular value exists within
+        a sequence or collection. Examples include
+        strings, lists and tuples.
+    </p>
+
+    <p>Python provides two membership operators:</p>
+
+    <table>
+        <tr>
+            <th>Operator</th>
+            <th>Description</th>
+            <th>Example</th>
+        </tr>
+
+        <tr>
+            <td>in</td>
+            <td>Returns True if a value is found in a specified sequence.</td>
+            <td>x in y</td>
+        </tr>
+
+        <tr>
+            <td>not in</td>
+            <td>Returns True if a value is not found in a specified sequence.</td>
+            <td>x not in y</td>
+        </tr>
+    </table>
+
+    <h3>Example</h3>
+
+    <pre><code>fruits = ["apple", "banana", "mango"]
+
+print("apple" in fruits)
+print("orange" not in fruits)</code></pre>
+
+    <p>Output:</p>
+
+    <pre><code>True
+True</code></pre>
+
+    <h2>7. Python Identity Operators</h2>
+
+    <p>
+        Identity operators are used to determine
+        whether two variables refer to the same
+        object in memory.
+    </p>
+
+    <p>Python has two identity operators:</p>
+
+    <table>
+        <tr>
+            <th>Operator</th>
+            <th>Description</th>
+            <th>Example</th>
+        </tr>
+
+        <tr>
+            <td>is</td>
+            <td>Returns True if both variables refer to the same object.</td>
+            <td>x is y</td>
+        </tr>
+
+        <tr>
+            <td>is not</td>
+            <td>Returns True if the variables refer to different objects.</td>
+            <td>x is not y</td>
+        </tr>
+    </table>
+
+    <h3>Example</h3>
+
+    <pre><code>x = [1, 2, 3]
+y = x
+z = [1, 2, 3]
+
+print(x is y)
+print(x is z)
+print(x == z)</code></pre>
+
+    <p>Output:</p>
+
+    <pre><code>True
+False
+True</code></pre>
+
+    <p>
+        In this example, x and y refer to the same
+        object, while z is a separate list containing
+        the same values. This demonstrates the
+        difference between identity (is) and equality (==).
+    </p>
+
+    <h2>Python Operators Precedence</h2>
+
+    <p>
+        Operator precedence determines the order in
+        which Python evaluates different operators
+        within an expression. Operators with higher
+        precedence are evaluated before those with
+        lower precedence, unless parentheses change
+        the order.
+    </p>
+
+    <p>
+        The following table presents the general
+        precedence order from highest to lowest.
+    </p>
+
+    <table>
+        <tr>
+            <th>No.</th>
+            <th>Operators</th>
+            <th>Description</th>
+        </tr>
+
+        <tr>
+            <td>1</td>
+            <td>**</td>
+            <td>Exponentiation or raising a number to a power.</td>
+        </tr>
+
+        <tr>
+            <td>2</td>
+            <td>+x, -x, ~x</td>
+            <td>Unary plus, unary minus and bitwise complement.</td>
+        </tr>
+
+        <tr>
+            <td>3</td>
+            <td>*, /, //, %</td>
+            <td>Multiplication, division, floor division and modulus.</td>
+        </tr>
+
+        <tr>
+            <td>4</td>
+            <td>+, -</td>
+            <td>Addition and subtraction.</td>
+        </tr>
+
+        <tr>
+            <td>5</td>
+            <td>&lt;&lt;, &gt;&gt;</td>
+            <td>Bitwise left and right shifts.</td>
+        </tr>
+
+        <tr>
+            <td>6</td>
+            <td>&amp;</td>
+            <td>Bitwise AND.</td>
+        </tr>
+
+        <tr>
+            <td>7</td>
+            <td>^</td>
+            <td>Bitwise XOR.</td>
+        </tr>
+
+        <tr>
+            <td>8</td>
+            <td>|</td>
+            <td>Bitwise OR.</td>
+        </tr>
+
+        <tr>
+            <td>9</td>
+            <td>==, !=, &lt;, &lt;=, &gt;, &gt;=, is, in</td>
+            <td>Comparisons, equality, identity and membership.</td>
+        </tr>
+
+        <tr>
+            <td>10</td>
+            <td>not</td>
+            <td>Logical NOT.</td>
+        </tr>
+
+        <tr>
+            <td>11</td>
+            <td>and</td>
+            <td>Logical AND.</td>
+        </tr>
+
+        <tr>
+            <td>12</td>
+            <td>or</td>
+            <td>Logical OR.</td>
+        </tr>
+    </table>
+
+    <div class="note">
+        <strong>Important:</strong>
+        Assignment operators such as =, += and -=
+        are statements, not ordinary expression operators
+        in Python's standard precedence hierarchy.
+        Parentheses can be used to control the order
+        of evaluation.
+    </div>
+
+    <h2>Conclusion</h2>
+
+    <p>
+        Python operators are essential components
+        of programming because they allow developers
+        to perform calculations, compare values,
+        assign data, manipulate binary numbers and
+        evaluate logical conditions.
+    </p>
+
+    <p>
+        Understanding these operators provides a
+        foundation for writing more advanced Python
+        programs and solving different programming
+        problems.
+    </p>
+
+</body>
+</html>
+
+
+	       
+        <!-- VARIABLES -->
+
+        <div class="python-card">
+
+            <h3>
+                Variables
+            </h3>
+
+            <p>
+                Variables are used to store information
+                that a program can use later.
+            </p>
+
+            <pre><code>name = "John"
+age = 20
+
+print(name)
+print(age)</code></pre>
+
+            <button
+                class="copy-button"
+                onclick="copyCode(this)">
+
+                📋 Copy Code
+
+            </button>
+
+        </div>
+
+
+        <!-- IF STATEMENT -->
+
+        <div class="python-card">
+
+            <h3>
+                If Statements
+            </h3>
+
+            <p>
+                An if statement allows Python to make
+                decisions based on a condition.
+            </p>
+
+            <pre><code>age = 18
+
+if age >= 18:
+    print("You are an adult")
+else:
+    print("You are under 18")</code></pre>
+
+            <button
+                class="copy-button"
+                onclick="copyCode(this)">
+
+                📋 Copy Code
+
+            </button>
+
+        </div>
+
+
+        <!-- LOOP -->
+
+        <div class="python-card">
+
+            <h3>
+                Loops
+            </h3>
+
+            <p>
+                Loops allow you to repeat instructions.
+            </p>
+
+            <pre><code>for number in range(1, 6):
+    print(number)</code></pre>
+
+            <button
+                class="copy-button"
+                onclick="copyCode(this)">
+
+                📋 Copy Code
+
+            </button>
+
+        </div>
+
+
+        <!-- FUNCTION -->
+
+        <div class="python-card">
+
+            <h3>
+                Functions
+            </h3>
+
+            <p>
+                Functions are reusable blocks of code.
+            </p>
+
+            <pre><code>def greet(name):
+    print("Hello " + name)
+
+greet("John")</code></pre>
+
+            <button
+                class="copy-button"
+                onclick="copyCode(this)">
+
+                📋 Copy Code
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================================
+         JAVASCRIPT
+         ================================================== -->
+
+    <section
+        id="javascript-section"
+        class="javascript-learning">
+
+        <button
+            class="back-button"
+            onclick="closeLanguages()">
+
+            ← Back to Languages
+
+        </button>
+
+        <h2>
+            🌐 Learn JavaScript
+        </h2>
+
+        <p>
+            Learn JavaScript with simple notes and examples.
+        </p>
+
+<input
+    type="text"
+    id="jsFilter"
+    class="search-box"
+    placeholder="🔎 Search JavaScript topics..."
+    oninput="filterJavaScript()"
+>
+
+<p id="searchMessage"></p>
+     
+<section class="javascript-notes">
+
+<style>
+.javascript-notes {
+  font-family: Arial, sans-serif;
+  line-height: 1.8;
+  color: #333;
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 25px;
+}
+.javascript-notes h2 {
+  color: #174a7e;
+  border-bottom: 2px solid #174a7e;
+  padding-bottom: 8px;
+  margin-top: 35px;
+}
+.javascript-notes h3 {
+  color: #23649b;
+  margin-top: 25px;
+}
+.javascript-notes pre {
+  background: #1e1e1e;
+  color: #f1f1f1;
+  padding: 18px;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+.javascript-notes code {
+  font-family: Consolas, monospace;
+}
+.javascript-notes table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+}
+.javascript-notes th,
+.javascript-notes td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+}
+.javascript-notes th {
+  background: #174a7e;
+  color: white;
+}
+.javascript-notes tr:nth-child(even) {
+  background: #f2f5f8;
+}
+.javascript-notes li {
+  margin-bottom: 9px;
+}
+</style>
+
+<h2>1. Introduction to JavaScript</h2>
+
+<p>
+JavaScript is a high-level, interpreted programming language
+commonly used to create interactive and dynamic web pages.
+It allows developers to add functionality to websites and
+web applications.
+</p>
+
+<p>
+JavaScript works together with HTML and CSS to create modern
+websites.
+</p>
+
+<ul>
+<li>HTML provides the structure of a webpage.</li>
+<li>CSS controls the appearance and design.</li>
+<li>JavaScript provides behavior and interactivity.</li>
+</ul>
+
+<h3>Uses of JavaScript</h3>
+
+<ul>
+<li>Creating interactive websites.</li>
+<li>Validating forms.</li>
+<li>Creating animations and visual effects.</li>
+<li>Developing web applications.</li>
+<li>Building browser-based games.</li>
+<li>Working with databases through server-side applications.</li>
+<li>Developing mobile and desktop applications using suitable frameworks.</li>
+<li>Communicating with web servers and APIs.</li>
+</ul>
+
+<h2>2. Features of JavaScript</h2>
+
+<ol>
+<li><strong>Lightweight:</strong> JavaScript is designed to run efficiently in supported environments.</li>
+<li><strong>Interpreted and JIT compiled:</strong> Modern JavaScript engines execute code using interpretation and just-in-time compilation.</li>
+<li><strong>Dynamic typing:</strong> Variables can hold values of different types during execution.</li>
+<li><strong>Object-based:</strong> JavaScript supports objects and prototype-based inheritance.</li>
+<li><strong>Event-driven:</strong> It can respond to user actions such as clicks and keyboard input.</li>
+<li><strong>Cross-platform:</strong> JavaScript runs in many browsers and server environments.</li>
+<li><strong>Asynchronous programming:</strong> It supports promises and async/await.</li>
+<li><strong>Case-sensitive:</strong> Uppercase and lowercase letters are treated differently.</li>
+</ol>
+
+<h2>3. JavaScript Syntax</h2>
+
+<p>
+Syntax refers to the rules that determine how JavaScript
+statements and instructions are written.
+</p>
+
+<h3>Example</h3>
+
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;My First JavaScript&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;h2&gt;Welcome to JavaScript&lt;/h2&gt;
+
+  &lt;script&gt;
+    document.write("Hello World!");
+  &lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+<h3>JavaScript Statements</h3>
+
+<p>A statement is an instruction executed by JavaScript.</p>
+
+<pre><code>let name = "John";
+let age = 20;
+
+console.log(name);
+console.log(age);</code></pre>
+
+<h2>4. Comments in JavaScript</h2>
+
+<p>Comments are notes written inside a program. They are ignored during normal code execution.</p>
+
+<h3>Single-line comment</h3>
+
+<pre><code>// This is a single-line comment
+
+let age = 20;</code></pre>
+
+<h3>Multi-line comment</h3>
+
+<pre><code>/*
+This is a multi-line comment.
+It can contain several lines.
+*/
+
+let marks = 85;</code></pre>
+
+<h2>5. JavaScript Variables</h2>
+
+<p>
+A variable is a named storage location used to hold data
+that can be accessed and manipulated by a program.
+</p>
+
+<p>JavaScript provides three main variable declaration keywords:</p>
+
+<h3>1. var</h3>
+
+<p>
+The <code>var</code> keyword declares a function-scoped variable.
+It can be redeclared and reassigned.
+</p>
+
+<pre><code>var name = "John";
+var age = 20;
+
+console.log(name);
+console.log(age);</code></pre>
+
+<h3>2. let</h3>
+
+<p>
+The <code>let</code> keyword declares a block-scoped variable.
+It can be reassigned but cannot be redeclared in the same scope.
+</p>
+
+<pre><code>let marks = 75;
+marks = 90;
+
+console.log(marks);</code></pre>
+
+<h3>3. const</h3>
+
+<p>
+The <code>const</code> keyword declares a block-scoped binding
+that cannot be reassigned after initialization.
+</p>
+
+<pre><code>const country = "Kenya";
+
+console.log(country);</code></pre>
+
+<h3>Difference between var, let and const</h3>
+
+<table>
+<tr>
+<th>Feature</th>
+<th>var</th>
+<th>let</th>
+<th>const</th>
+</tr>
+<tr><td>Scope</td><td>Function</td><td>Block</td><td>Block</td></tr>
+<tr><td>Reassignment</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>Redeclaration in same scope</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>Must initialize immediately</td><td>No</td><td>No</td><td>Yes</td></tr>
+</table>
+
+<h2>6. JavaScript Data Types</h2>
+
+<p>
+A data type determines the kind of value stored in a variable.
+JavaScript has several built-in data types.
+</p>
+
+<h3>Primitive Data Types</h3>
+
+<ol>
+<li><strong>String:</strong> Represents text.</li>
+<li><strong>Number:</strong> Represents integers and decimal numbers.</li>
+<li><strong>Boolean:</strong> Represents true or false.</li>
+<li><strong>Undefined:</strong> Represents a declared variable without an assigned value.</li>
+<li><strong>Null:</strong> Represents an intentional absence of a value.</li>
+<li><strong>BigInt:</strong> Represents integers larger than the normal Number safe integer range.</li>
+<li><strong>Symbol:</strong> Represents a unique identifier.</li>
+</ol>
+
+<h3>Examples</h3>
+
+<pre><code>let name = "Collins";       // String
+let age = 21;               // Number
+let price = 99.50;          // Number
+let isStudent = true;       // Boolean
+let result;                 // Undefined
+let data = null;            // Null
+let largeNumber = 123n;     // BigInt
+let id = Symbol("id");      // Symbol</code></pre>
+
+<h3>Checking Data Types</h3>
+
+<p>The <code>typeof</code> operator identifies the type of a value.</p>
+
+<pre><code>let name = "John";
+let age = 25;
+let active = true;
+
+console.log(typeof name);
+console.log(typeof age);
+console.log(typeof active);</code></pre>
+
+<h3>Output</h3>
+
+<pre><code>string
+number
+boolean</code></pre>
+
+<h2>7. JavaScript Operators</h2>
+
+<p>
+Operators are symbols used to perform operations on values
+and variables.
+</p>
+
+<h3>Arithmetic Operators</h3>
+
+<table>
+<tr><th>Operator</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>+</td><td>Addition</td><td>10 + 5 = 15</td></tr>
+<tr><td>-</td><td>Subtraction</td><td>10 - 5 = 5</td></tr>
+<tr><td>*</td><td>Multiplication</td><td>10 * 5 = 50</td></tr>
+<tr><td>/</td><td>Division</td><td>10 / 5 = 2</td></tr>
+<tr><td>%</td><td>Remainder</td><td>10 % 3 = 1</td></tr>
+<tr><td>**</td><td>Exponentiation</td><td>2 ** 3 = 8</td></tr>
+<tr><td>++</td><td>Increment</td><td>x++</td></tr>
+<tr><td>--</td><td>Decrement</td><td>x--</td></tr>
+</table>
+
+<h3>Assignment Operators</h3>
+
+<table>
+<tr><th>Operator</th><th>Example</th><th>Equivalent</th></tr>
+<tr><td>=</td><td>x = 5</td><td>Assign 5</td></tr>
+<tr><td>+=</td><td>x += 3</td><td>x = x + 3</td></tr>
+<tr><td>-=</td><td>x -= 3</td><td>x = x - 3</td></tr>
+<tr><td>*=</td><td>x *= 3</td><td>x = x * 3</td></tr>
+<tr><td>/=</td><td>x /= 3</td><td>x = x / 3</td></tr>
+</table>
+
+<h3>Comparison Operators</h3>
+
+<table>
+<tr><th>Operator</th><th>Meaning</th></tr>
+<tr><td>==</td><td>Equal value after type conversion</td></tr>
+<tr><td>===</td><td>Strict equality: equal value and type</td></tr>
+<tr><td>!=</td><td>Not equal after type conversion</td></tr>
+<tr><td>!==</td><td>Strict inequality</td></tr>
+<tr><td>&gt;</td><td>Greater than</td></tr>
+<tr><td>&lt;</td><td>Less than</td></tr>
+<tr><td>&gt;=</td><td>Greater than or equal to</td></tr>
+<tr><td>&lt;=</td><td>Less than or equal to</td></tr>
+</table>
+
+<h3>Logical Operators</h3>
+
+<table>
+<tr><th>Operator</th><th>Meaning</th></tr>
+<tr><td>&amp;&amp;</td><td>Logical AND</td></tr>
+<tr><td>||</td><td>Logical OR</td></tr>
+<tr><td>!</td><td>Logical NOT</td></tr>
+</table>
+
+<h3>Example</h3>
+
+<pre><code>let age = 20;
+
+console.log(age &gt;= 18);
+console.log(age &lt; 18);
+console.log(age === 20);</code></pre>
+
+<h2>8. Conditional Statements</h2>
+
+<p>
+Conditional statements allow a program to make decisions
+based on whether a condition is true or false.
+</p>
+
+<h3>1. if Statement</h3>
+
+<pre><code>let age = 20;
+
+if (age &gt;= 18) {
+  console.log("You are an adult.");
+}</code></pre>
+
+<h3>2. if...else Statement</h3>
+
+<pre><code>let marks = 65;
+
+if (marks &gt;= 50) {
+  console.log("Pass");
+} else {
+  console.log("Fail");
+}</code></pre>
+
+<h3>3. if...else if...else Statement</h3>
+
+<pre><code>let marks = 75;
+
+if (marks &gt;= 80) {
+  console.log("Grade A");
+} else if (marks &gt;= 70) {
+  console.log("Grade B");
+} else if (marks &gt;= 60) {
+  console.log("Grade C");
+} else {
+  console.log("Grade D");
+}</code></pre>
+
+<h3>4. switch Statement</h3>
+
+<p>The switch statement selects one block of code from several alternatives.</p>
+
+<pre><code>let day = 2;
+
+switch (day) {
+  case 1:
+    console.log("Monday");
+    break;
+  case 2:
+    console.log("Tuesday");
+    break;
+  case 3:
+    console.log("Wednesday");
+    break;
+  default:
+    console.log("Unknown day");
+}</code></pre>
+
+<h3>5. Ternary Operator</h3>
+
+<p>A shorter way of writing a simple if...else expression.</p>
+
+<pre><code>let age = 20;
+
+let status = age &gt;= 18 ? "Adult" : "Minor";
+
+console.log(status);</code></pre>
+
+<h2>9. JavaScript Loops</h2>
+
+<p>
+Loops are used to execute a block of code repeatedly while
+a specified condition is satisfied.
+</p>
+
+<h3>1. for Loop</h3>
+
+<pre><code>for (let i = 1; i &lt;= 5; i++) {
+  console.log(i);
+}</code></pre>
+
+<h3>Output</h3>
+
+<pre><code>1
+2
+3
+4
+5</code></pre>
+
+<h3>2. while Loop</h3>
+
+<pre><code>let i = 1;
+
+while (i &lt;= 5) {
+  console.log(i);
+  i++;
+}</code></pre>
+
+<h3>3. do...while Loop</h3>
+
+<pre><code>let i = 1;
+
+do {
+  console.log(i);
+  i++;
+} while (i &lt;= 5);</code></pre>
+
+<h3>4. for...of Loop</h3>
+
+<p>Used to iterate over values in iterable objects such as arrays and strings.</p>
+
+<pre><code>let fruits = ["Apple", "Mango", "Orange"];
+
+for (let fruit of fruits) {
+  console.log(fruit);
+}</code></pre>
+
+<h3>5. for...in Loop</h3>
+
+<p>Used to iterate over enumerable property keys of an object.</p>
+
+<pre><code>let student = {
+  name: "John",
+  age: 20,
+  course: "IT"
+};
+
+for (let key in student) {
+  console.log(key, student[key]);
+}</code></pre>
+
+<h2>10. JavaScript Functions</h2>
+
+<p>
+A function is a reusable block of code designed to perform
+a particular task.
+</p>
+
+<h3>Function Declaration</h3>
+
+<pre><code>function greet() {
+  console.log("Hello World!");
+}
+
+greet();</code></pre>
+
+<h3>Function with Parameters</h3>
+
+<pre><code>function greet(name) {
+  console.log("Hello " + name);
+}
+
+greet("Collins");</code></pre>
+
+<h3>Function with Return Value</h3>
+
+<pre><code>function add(a, b) {
+  return a + b;
+}
+
+let result = add(10, 20);
+
+console.log(result);</code></pre>
+
+<h3>Arrow Functions</h3>
+
+<p>Arrow functions provide a shorter way to write function expressions.</p>
+
+<pre><code>const multiply = (a, b) =&gt; {
+  return a * b;
+};
+
+console.log(multiply(5, 4));</code></pre>
+
+<h2>11. JavaScript Arrays</h2>
+
+<p>
+An array is a data structure used to store multiple values
+in a single variable.
+</p>
+
+<h3>Creating an Array</h3>
+
+<pre><code>let fruits = ["Apple", "Mango", "Orange"];
+
+console.log(fruits);</code></pre>
+
+<h3>Accessing Array Elements</h3>
+
+<p>Array indexing starts from zero.</p>
+
+<pre><code>let fruits = ["Apple", "Mango", "Orange"];
+
+console.log(fruits[0]); // Apple
+console.log(fruits[1]); // Mango
+console.log(fruits[2]); // Orange</code></pre>
+
+<h3>Common Array Methods</h3>
+
+<table>
+<tr><th>Method</th><th>Purpose</th></tr>
+<tr><td>push()</td><td>Adds an element to the end</td></tr>
+<tr><td>pop()</td><td>Removes the last element</td></tr>
+<tr><td>shift()</td><td>Removes the first element</td></tr>
+<tr><td>unshift()</td><td>Adds an element at the beginning</td></tr>
+<tr><td>includes()</td><td>Checks whether an element exists</td></tr>
+<tr><td>indexOf()</td><td>Finds the index of an element</td></tr>
+<tr><td>slice()</td><td>Returns part of an array</td></tr>
+<tr><td>map()</td><td>Creates a transformed array</td></tr>
+<tr><td>filter()</td><td>Creates an array of matching elements</td></tr>
+</table>
+
+<h3>Example</h3>
+
+<pre><code>let numbers = [10, 20, 30];
+
+numbers.push(40);
+
+console.log(numbers);</code></pre>
+
+<h2>12. JavaScript Objects</h2>
+
+<p>
+An object is a collection of related properties. Each property
+contains a key and a value.
+</p>
+
+<h3>Creating an Object</h3>
+
+<pre><code>let student = {
+  name: "John",
+  age: 20,
+  course: "Computer Science"
+};
+
+console.log(student.name);
+console.log(student.age);
+console.log(student.course);</code></pre>
+
+<h3>Changing Object Properties</h3>
+
+<pre><code>student.age = 21;
+
+console.log(student.age);</code></pre>
+
+<h2>13. JavaScript Strings</h2>
+
+<p>
+A string is a sequence of characters used to represent text.
+Strings can be enclosed in single quotes, double quotes or
+backticks.
+</p>
+
+<h3>Examples</h3>
+
+<pre><code>let firstName = "John";
+let lastName = 'Doe';
+let message = `Welcome to JavaScript`;
+
+console.log(firstName);
+console.log(lastName);
+console.log(message);</code></pre>
+
+<h3>Common String Methods</h3>
+
+<table>
+<tr><th>Method</th><th>Purpose</th></tr>
+<tr><td>length</td><td>Returns the number of characters</td></tr>
+<tr><td>toUpperCase()</td><td>Converts text to uppercase</td></tr>
+<tr><td>toLowerCase()</td><td>Converts text to lowercase</td></tr>
+<tr><td>trim()</td><td>Removes whitespace from both ends</td></tr>
+<tr><td>includes()</td><td>Checks whether text exists</td></tr>
+<tr><td>replace()</td><td>Replaces matching text</td></tr>
+<tr><td>slice()</td><td>Extracts part of a string</td></tr>
+</table>
+
+<h2>14. JavaScript Events</h2>
+
+<p>
+Events are actions or occurrences that happen in the browser,
+such as clicking a button, typing a key or loading a webpage.
+JavaScript can respond to these events.
+</p>
+
+<h3>Common Events</h3>
+
+<ul>
+<li>click – when an element is clicked.</li>
+<li>mouseover – when the pointer moves over an element.</li>
+<li>mouseout – when the pointer leaves an element.</li>
+<li>keydown – when a keyboard key is pressed.</li>
+<li>keyup – when a keyboard key is released.</li>
+<li>submit – when a form is submitted.</li>
+<li>change – when an input value changes and is committed.</li>
+<li>load – when a resource finishes loading.</li>
+</ul>
+
+<h3>Example: Button Click Event</h3>
+
+<pre><code>&lt;button id="myButton"&gt;Click Me&lt;/button&gt;
+
+&lt;p id="message"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+document.getElementById("myButton")
+  .addEventListener("click", function() {
+    document.getElementById("message").textContent =
+      "Button clicked successfully!";
+  });
+&lt;/script&gt;</code></pre>
+
+<h2>15. The Document Object Model (DOM)</h2>
+
+<p>
+The Document Object Model (DOM) is a programming interface
+that represents an HTML document as a tree of objects.
+JavaScript can use the DOM to access and modify webpage content.
+</p>
+
+<h3>Common DOM Methods</h3>
+
+<table>
+<tr><th>Method</th><th>Purpose</th></tr>
+<tr><td>getElementById()</td><td>Selects an element by its ID</td></tr>
+<tr><td>getElementsByClassName()</td><td>Selects elements by class name</td></tr>
+<tr><td>getElementsByTagName()</td><td>Selects elements by tag name</td></tr>
+<tr><td>querySelector()</td><td>Selects the first matching element</td></tr>
+<tr><td>querySelectorAll()</td><td>Selects all matching elements</td></tr>
+<tr><td>createElement()</td><td>Creates a new HTML element</td></tr>
+</table>
+
+<h3>Changing HTML Content</h3>
+
+<pre><code>&lt;p id="demo"&gt;Old Text&lt;/p&gt;
+
+&lt;script&gt;
+document.getElementById("demo").textContent =
+  "New JavaScript Text";
+&lt;/script&gt;</code></pre>
+
+<h2>16. JavaScript Form Validation</h2>
+
+<p>
+Form validation checks whether information entered by a user
+meets specified requirements before processing the form.
+</p>
+
+<h3>Example</h3>
+
+<pre><code>&lt;form id="myForm"&gt;
+  &lt;input type="text" id="username"
+         placeholder="Enter your name"&gt;
+
+  &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;p id="result"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+document.getElementById("myForm")
+  .addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("username").value;
+
+    if (name.trim() === "") {
+      document.getElementById("result").textContent =
+        "Please enter your name.";
+    } else {
+      document.getElementById("result").textContent =
+        "Welcome, " + name;
+    }
+  });
+&lt;/script&gt;</code></pre>
+
+<h2>17. JavaScript Error Handling</h2>
+
+<p>
+Error handling allows a program to respond to errors without
+unexpectedly stopping its normal flow.
+</p>
+
+<h3>try...catch</h3>
+
+<pre><code>try {
+  let result = 10 / 0;
+  console.log(result);
+} catch (error) {
+  console.log("An error occurred.");
+}</code></pre>
+
+<h3>try...catch...finally</h3>
+
+<pre><code>try {
+  console.log("Executing program");
+} catch (error) {
+  console.log("Error occurred");
+} finally {
+  console.log("Execution completed");
+}</code></pre>
+
+<h2>18. JavaScript Asynchronous Programming</h2>
+
+<p>
+Asynchronous programming allows certain operations to complete
+without blocking the rest of the program while they are waiting.
+It is useful for network requests, timers and other operations.
+</p>
+
+<h3>setTimeout()</h3>
+
+<pre><code>setTimeout(function() {
+  console.log("Hello after 2 seconds");
+}, 2000);</code></pre>
+
+<h3>Promises</h3>
+
+<p>A Promise represents the eventual completion or failure of an asynchronous operation.</p>
+
+<pre><code>let task = new Promise(function(resolve, reject) {
+  resolve("Task completed");
+});
+
+task.then(function(result) {
+  console.log(result);
+});</code></pre>
+
+<h3>async and await</h3>
+
+<pre><code>async function getMessage() {
+  return "Hello JavaScript";
+}
+
+getMessage().then(function(message) {
+  console.log(message);
+});</code></pre>
+
+<h2>19. JavaScript Output Methods</h2>
+
+<p>JavaScript provides several ways to display information.</p>
+
+<ul>
+<li><code>console.log()</code> – displays information in the developer console.</li>
+<li><code>alert()</code> – displays a browser alert dialog.</li>
+<li><code>document.write()</code> – writes directly into the document.</li>
+<li><code>textContent</code> – changes the text content of an HTML element.</li>
+<li><code>innerHTML</code> – reads or changes an element's HTML content.</li>
+</ul>
+
+<h3>Example</h3>
+
+<pre><code>console.log("Hello World!");
+
+alert("Welcome!");
+
+document.getElementById("demo").textContent =
+  "Welcome to JavaScript";</code></pre>
+
+<h2>20. JavaScript and HTML Integration</h2>
+
+<p>JavaScript can be included in an HTML document in three main ways.</p>
+
+<h3>1. Inline JavaScript</h3>
+
+<pre><code>&lt;button onclick="alert('Hello!')"&gt;
+  Click Me
+&lt;/button&gt;</code></pre>
+
+<h3>2. Internal JavaScript</h3>
+
+<pre><code>&lt;script&gt;
+  console.log("Internal JavaScript");
+&lt;/script&gt;</code></pre>
+
+<h3>3. External JavaScript</h3>
+
+<p>
+JavaScript code can be saved in a separate file with a
+<code>.js</code> extension.
+</p>
+
+<p>For example, create a file named <code>script.js</code>.</p>
+
+<pre><code>// script.js
+
+console.log("External JavaScript");</code></pre>
+
+<p>Link it to the HTML document:</p>
+
+<pre><code>&lt;script src="script.js" defer&gt;&lt;/script&gt;</code></pre>
+
+<h2>21. Advantages of JavaScript</h2>
+
+<ol>
+<li>Easy to integrate with HTML and CSS.</li>
+<li>Runs in modern web browsers without a separate installation.</li>
+<li>Supports interactive and dynamic web pages.</li>
+<li>Can be used for both frontend and backend development.</li>
+<li>Has a large developer community.</li>
+<li>Supports many libraries and frameworks.</li>
+<li>Works across many operating systems and devices.</li>
+<li>Supports asynchronous programming.</li>
+</ol>
+
+<h2>22. Disadvantages of JavaScript</h2>
+
+<ol>
+<li>Dynamic typing can allow some errors to appear at runtime.</li>
+<li>Different browsers or environments may have implementation differences.</li>
+<li>Client-side code is visible to users and must not contain secret credentials.</li>
+<li>Large applications can become difficult to maintain without good structure.</li>
+<li>Unsafe handling of user input can introduce security vulnerabilities.</li>
+</ol>
+
+<h2>23. JavaScript Applications</h2>
+
+<p>JavaScript is used in many areas of software development:</p>
+
+<ul>
+<li>Website development. Example OneSprogram</li>
+<li>Web application development.</li>
+<li>Server-side programming using Node.js.</li>
+<li>Mobile application development using frameworks.</li>
+<li>Desktop applications.</li>
+<li>Browser games.</li>
+<li>Interactive dashboards.</li>
+<li>Real-time communication applications.</li>
+</ul>
+
+<h2>24. Conclusion</h2>
+
+<p>
+JavaScript is an important programming language in modern
+software development. It makes websites interactive and
+supports the development of web applications, server-side
+systems and other software solutions.
+</p>
+
+</section>
+
+
+
+    </section><!-- end #javascript-section -->
+
+    <!-- ========================= C LESSONS ========================= -->
+    <section id="c-section" class="c-learning lesson-panel">
+        <button class="back-button" type="button" onclick="closeLanguages()">← Back to Languages</button>
+        <h2>🔵 Learn C</h2>
+        <p>Start learning C with these simple lessons and examples.</p>
+
+        <div class="c-card">
+            <h3>1. Hello World</h3>
+            <p><code>printf()</code> displays text on the screen.</p>
+            <pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    printf("Hello, World!\\n");
+    return 0;
+}</code></pre>
+            <button class="copy-button" type="button" onclick="copyCode(this)">📋 Copy Code</button>
+        </div>
+
+        <div class="c-card">
+            <h3>2. Variables</h3>
+            <p>Variables store information.</p>
+            <pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int age = 18;
+    float price = 12.5f;
+    char grade = 'A';
+
+    printf("Age: %d\\n", age);
+    printf("Price: %.1f\\n", price);
+    printf("Grade: %c\\n", grade);
+    return 0;
+}</code></pre>
+            <button class="copy-button" type="button" onclick="copyCode(this)">📋 Copy Code</button>
+        </div>
+
+        <div class="c-card">
+            <h3>3. If and Else</h3>
+            <p>Use conditions to make decisions.</p>
+            <pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int number = 7;
+    if (number % 2 == 0) {
+        printf("Even\\n");
+    } else {
+        printf("Odd\\n");
+    }
+    return 0;
+}</code></pre>
+            <button class="copy-button" type="button" onclick="copyCode(this)">📋 Copy Code</button>
+        </div>
+
+        <div class="c-card">
+            <h3>4. For Loop</h3>
+            <p>A loop repeats instructions.</p>
+            <pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    for (int i = 1; i &lt;= 5; i++) {
+        printf("%d\\n", i);
+    }
+    return 0;
+}</code></pre>
+            <button class="copy-button" type="button" onclick="copyCode(this)">📋 Copy Code</button>
+        </div>
+
+        <div class="c-card">
+            <h3>5. Functions</h3>
+            <p>Functions let you reuse a block of code.</p>
+            <pre><code>#include &lt;stdio.h&gt;
+
+void greet(void)
+{
+    printf("Welcome to C!\\n");
+}
+
+int main(void)
+{
+    greet();
+    return 0;
+}</code></pre>
+            <button class="copy-button" type="button" onclick="copyCode(this)">📋 Copy Code</button>
+        </div>
+
+
+        <div class="c-card">
+            <h3>6. What Is C?</h3>
+            <p>C is a general-purpose, procedural programming language. It is widely used for operating systems, embedded systems, device drivers, compilers and performance-focused applications. C gives the programmer direct control over memory through pointers and manual memory management.</p>
+            <p><strong>Key ideas:</strong> source code, compiler, functions, variables, data types, control flow and memory.</p>
+        </div>
+
+        <div class="c-card">
+            <h3>7. Features of C</h3>
+            <ul>
+                <li><strong>Procedural:</strong> programs are commonly organized into functions.</li>
+                <li><strong>Compiled:</strong> a compiler translates source code into machine code.</li>
+                <li><strong>Portable:</strong> standard C programs can be moved between platforms with suitable compilers.</li>
+                <li><strong>Efficient:</strong> C can produce fast, compact programs.</li>
+                <li><strong>Low-level access:</strong> pointers and bitwise operators support close interaction with memory and hardware.</li>
+                <li><strong>Standard library:</strong> provides facilities for input/output, strings, mathematics and more.</li>
+            </ul>
+        </div>
+
+        <div class="c-card">
+            <h3>8. Structure of a C Program</h3>
+            <p>A simple C program usually contains preprocessor directives, function declarations, the <code>main()</code> function and statements.</p>
+            <pre><code>#include &lt;stdio.h&gt;  // Header for input and output
+
+int main(void) {       // Program execution begins here
+    printf("Welcome to C!\\n");
+    return 0;          // Report successful completion
+}</code></pre>
+            <p><code>#include</code> makes declarations from a header available. <code>main()</code> is the program entry point in a hosted C program. <code>return 0</code> indicates success.</p>
+            <button class="copy-button" type="button" onclick="copyCode(this)">📋 Copy Code</button>
+        </div>
+
+        <div class="c-card">
+            <h3>9. Compiling and Running C on Linux</h3>
+            <p>Save your source file with a <code>.c</code> extension, for example <code>hello.c</code>. If GCC is installed, compile and run it from a terminal:</p>
+            <pre><code>gcc hello.c -o hello
+./hello</code></pre>
+            <p>To request common warnings while compiling:</p>
+            <pre><code>gcc -Wall -Wextra -std=c11 hello.c -o hello</code></pre>
+            <p><code>gcc</code> is the compiler command, <code>-o hello</code> names the output program, and warning options help identify possible mistakes.</p>
+            <button class="copy-button" type="button" onclick="copyCode(this)">📋 Copy Code</button>
+        </div>
+
+        <div class="c-card">
+            <h3>10. C Data Types</h3>
+            <p>Data types tell C what kind of value a variable stores. Common basic types include:</p>
+            <ul>
+                <li><code>char</code> – a character or small integer value.</li>
+                <li><code>int</code> – an integer.</li>
+                <li><code>float</code> – a floating-point number.</li>
+                <li><code>double</code> – a floating-point number with at least as much precision as <code>float</code>.</li>
+                <li><code>void</code> – indicates no value or no specific type.</li>
+            </ul>
+            <p>Exact sizes depend on the implementation. Use <code>sizeof</code> to check the size on your system.</p>
+            <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    printf("int: %zu bytes\\n", sizeof(int));
+    printf("double: %zu bytes\\n", sizeof(double));
+    return 0;
+}</code></pre>
+            <button class="copy-button" type="button" onclick="copyCode(this)">📋 Copy Code</button>
+        </div>
+
+        <div class="c-card">
+            <h3>11. Constants and the const Keyword</h3>
+            <p>A constant is a value that should not be changed during the part of the program where it is used. The <code>const</code> qualifier prevents modification through that variable name.</p>
+            <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    const double PI = 3.14159;
+    double radius = 2.0;
+    double area = PI * radius * radius;
+    printf("Area: %.2f\\n", area);
+    return 0;
+}</code></pre>
+            <button class="copy-button" type="button" onclick="copyCode(this)">📋 Copy Code</button>
+        </div>
+
+        <div class="c-card">
+            <h3>12. Operators in C</h3>
+            <p>Operators perform actions on values.</p>
+            <ul>
+                <li><strong>Arithmetic:</strong> <code>+ - * / %</code></li>
+                <li><strong>Comparison:</strong> <code>== != &lt; &gt; &lt;= &gt;=</code></li>
+                <li><strong>Logical:</strong> <code>&amp;&amp; || !</code></li>
+                <li><strong>Assignment:</strong> <code>= += -= *= /=</code></li>
+                <li><strong>Increment/decrement:</strong> <code>++ --</code></li>
+                <li><strong>Bitwise:</strong> <code>&amp; | ^ ~ &lt;&lt; &gt;&gt;</code></li>
+            </ul>
+            <p>Use parentheses when an expression's order might be unclear.</p>
+            <pre><code>int a = 10, b = 3;
+int sum = a + b;       // 13
+int remainder = a % b; // 1
+int is_greater = a &gt; b; // 1 (true)</code></pre>
+        </div>
+
+        <div class="c-card">
+            <h3>13. Switch Statement</h3>
+            <p><code>switch</code> selects a branch based on an integer-like or enumeration expression. <code>break</code> prevents execution from falling through to the next case.</p>
+            <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int choice = 2;
+    switch (choice) {
+        case 1: printf("Home\\n"); break;
+        case 2: printf("Learn C\\n"); break;
+        case 3: printf("About\\n"); break;
+        default: printf("Unknown choice\\n");
+    }
+    return 0;
+}</code></pre>
+            <button class="copy-button" type="button" onclick="copyCode(this)">📋 Copy Code</button>
+        </div>
+
+        <div class="c-card">
+            <h3>14. While and Do-While Loops</h3>
+            <p>A <code>while</code> loop checks its condition before each repetition. A <code>do-while</code> loop checks after the body, so its body runs at least once.</p>
+            <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int count = 1;
+    while (count &lt;= 3) {
+        printf("%d\\n", count);
+        count++;
+    }
+
+    int option;
+    do {
+        printf("Enter 0 to finish: ");
+        scanf("%d", &amp;option);
+    } while (option != 0);
+    return 0;
+}</code></pre>
+            <p>For real programs, always check whether input functions such as <code>scanf</code> succeeded before using the input value.</p>
+            <button class="copy-button" type="button" onclick="copyCode(this)">📋 Copy Code</button>
+        </div>
+
+        <div class="c-card">
+            <h3>15. Arrays</h3>
+            <p>An array stores multiple values of the same type in consecutive elements. C array indexes start at zero. Accessing outside the array bounds causes undefined behavior.</p>
+            <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int marks[4] = {70, 85, 90, 65};
+    for (int i = 0; i &lt; 4; i++) {
+        printf("Mark %d: %d\\n", i + 1, marks[i]);
+    }
+    return 0;
+}</code></pre>
+            <button class="copy-button" type="button" onclick="copyCode(this)">📋 Copy Code</button>
+        </div>
+
+        <div class="c-card">
+            <h3>16. Strings in C</h3>
+            <p>C does not have a separate built-in string type. A string is an array of characters ending with the null character <code>'\\0'</code>. The <code>&lt;string.h&gt;</code> header provides common string functions.</p>
+            <pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void) {
+    char name[] = "Amina";
+    printf("Name: %s\\n", name);
+    printf("Length: %zu\\n", strlen(name));
+    return 0;
+}</code></pre>
+            <p>Ensure character arrays have enough space, including room for the terminating null character. Avoid unsafe input patterns.</p>
+            <button class="copy-button" type="button" onclick="copyCode(this)">📋 Copy Code</button>
+        </div>
+
+        <div class="c-card">
+            <h3>17. Pointers</h3>
+            <p>A pointer stores the memory address of an object. The <code>&amp;</code> operator obtains an object's address, and <code>*</code> accesses the object through a pointer.</p>
+            <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int score = 95;
+    int *pointer = &amp;score;
+    printf("Value: %d\\n", *pointer);
+    printf("Address: %p\\n", (void *)pointer);
+    return 0;
+}</code></pre>
+            <p>Only dereference a pointer when it points to a valid object. An uninitialized or invalid pointer must not be dereferenced.</p>
+            <button class="copy-button" type="button" onclick="copyCode(this)">📋 Copy Code</button>
+        </div>
+
+        <div class="c-card">
+            <h3>18. Structures (struct)</h3>
+            <p>A structure groups related values, possibly of different types, into one record.</p>
+            <pre><code>#include &lt;stdio.h&gt;
+
+struct Student {
+    char name[30];
+    int age;
+    float grade;
+};
+
+int main(void) {
+    struct Student learner = {"Amina", 19, 87.5f};
+    printf("%s is %d years old.\\n", learner.name, learner.age);
+    return 0;
+}</code></pre>
+            <p>Use the dot operator, <code>.</code>, to access a structure member. Use <code>-&gt;</code> when accessing a member through a pointer to a structure.</p>
+            <button class="copy-button" type="button" onclick="copyCode(this)">📋 Copy Code</button>
+        </div>
+
+        <div class="c-card">
+            <h3>19. Dynamic Memory Allocation</h3>
+            <p>C programs can request memory while running using functions from <code>&lt;stdlib.h&gt;</code>.</p>
+            <ul>
+                <li><code>malloc()</code> allocates a block of uninitialized memory.</li>
+                <li><code>calloc()</code> allocates space for multiple elements and initializes the bytes to zero.</li>
+                <li><code>realloc()</code> changes the size of an allocated block.</li>
+                <li><code>free()</code> releases allocated memory.</li>
+            </ul>
+            <pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main(void) {
+    int *values = malloc(3 * sizeof *values);
+    if (values == NULL) {
+        return 1; // Allocation failed
+    }
+    values[0] = 10;
+    values[1] = 20;
+    values[2] = 30;
+    printf("%d\\n", values[1]);
+    free(values);
+    return 0;
+}</code></pre>
+            <p>Check allocation results, do not use memory after freeing it, and release each allocated block exactly once.</p>
+            <button class="copy-button" type="button" onclick="copyCode(this)">📋 Copy Code</button>
+        </div>
+
+        <div class="c-card">
+            <h3>20. File Handling</h3>
+            <p>C uses a <code>FILE</code> pointer and functions in <code>&lt;stdio.h&gt;</code> to work with files. Common functions include <code>fopen</code>, <code>fprintf</code>, <code>fgets</code> and <code>fclose</code>.</p>
+            <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    FILE *file = fopen("notes.txt", "w");
+    if (file == NULL) {
+        perror("Could not open file");
+        return 1;
+    }
+    fprintf(file, "Learning C file handling\\n");
+    fclose(file);
+    return 0;
+}</code></pre>
+            <p>Modes include <code>r</code> (read), <code>w</code> (write, replacing existing contents) and <code>a</code> (append).</p>
+            <button class="copy-button" type="button" onclick="copyCode(this)">📋 Copy Code</button>
+        </div>
+
+        <div class="c-card">
+            <h3>21. Preprocessor Directives and Header Files</h3>
+            <p>Preprocessor directives begin with <code>#</code> and are handled before compilation. Examples include <code>#include</code>, <code>#define</code>, <code>#if</code> and <code>#ifndef</code>.</p>
+            <pre><code>#include &lt;stdio.h&gt;
+#define MAX_USERS 100
+
+int main(void) {
+    printf("Maximum users: %d\\n", MAX_USERS);
+    return 0;
+}</code></pre>
+            <p>Header files usually contain declarations shared between source files. Include guards help prevent a header from being included more than once in one translation unit.</p>
+            <button class="copy-button" type="button" onclick="copyCode(this)">📋 Copy Code</button>
+        </div>
+
+        <div class="c-card">
+            <h3>22. Scope and Storage Duration</h3>
+            <p><strong>Scope</strong> describes where an identifier can be used. A local variable declared inside a function or block is generally visible only there. A file-scope name is declared outside functions.</p>
+            <pre><code>#include &lt;stdio.h&gt;
+
+int total = 10; // File-scope variable
+
+void show(void) {
+    int local = 5; // Block-scope variable
+    printf("%d\\n", total + local);
+}
+
+int main(void) {
+    show();
+    return 0;
+}</code></pre>
+            <p>Storage duration is a related but different concept. Automatic, static, allocated and thread storage durations describe how long an object's storage exists.</p>
+            <button class="copy-button" type="button" onclick="copyCode(this)">📋 Copy Code</button>
+        </div>
+
+        <div class="c-card">
+            <h3>23. Enumerations and typedef</h3>
+            <p>An <code>enum</code> defines named integer constants. <code>typedef</code> creates an alternative name for a type.</p>
+            <pre><code>#include &lt;stdio.h&gt;
+
+typedef enum {
+    PENDING,
+    APPROVED,
+    REJECTED
+} Status;
+
+int main(void) {
+    Status application = APPROVED;
+    printf("Status code: %d\\n", application);
+    return 0;
+}</code></pre>
+            <button class="copy-button" type="button" onclick="copyCode(this)">📋 Copy Code</button>
+        </div>
+
+        <div class="c-card">
+            <h3>24. Common C Errors and Good Practices</h3>
+            <ul>
+                <li>End statements with semicolons where required.</li>
+                <li>Match format specifiers to the values passed to <code>printf</code> and <code>scanf</code>.</li>
+                <li>Initialize variables before reading their values.</li>
+                <li>Check array indexes and pointer validity.</li>
+                <li>Check the return value of input, file and memory-allocation functions.</li>
+                <li>Free dynamically allocated memory and close files.</li>
+                <li>Compile with warnings enabled and test normal and boundary cases.</li>
+                <li>Use clear names, indentation, comments and small functions.</li>
+            </ul>
+        </div>
+
+        <div class="c-card">
+            <h3>25. C vs C++ — Main Differences</h3>
+            <p>C and C++ are related, compiled, general-purpose languages, but they are not the same language. C is primarily procedural. C++ supports procedural programming as well as object-oriented and generic programming.</p>
+            <div class="table-responsive">
+                <table>
+                    <thead><tr><th>Feature</th><th>C</th><th>C++</th></tr></thead>
+                    <tbody>
+                        <tr><td>Programming style</td><td>Primarily procedural</td><td>Procedural, object-oriented and generic</td></tr>
+                        <tr><td>Typical input/output</td><td><code>printf()</code>, <code>scanf()</code></td><td><code>std::cout</code>, <code>std::cin</code></td></tr>
+                        <tr><td>Classes and objects</td><td>No built-in class system</td><td>Supports classes, objects, constructors and destructors</td></tr>
+                        <tr><td>Function overloading</td><td>Not supported</td><td>Supported</td></tr>
+                        <tr><td>References</td><td>No C++-style reference type</td><td>Supports references</td></tr>
+                        <tr><td>Templates</td><td>Not supported</td><td>Supports templates and generic programming</td></tr>
+                        <tr><td>Exception handling</td><td>No built-in C++ exception mechanism</td><td>Supports <code>try</code>, <code>throw</code> and <code>catch</code></td></tr>
+                        <tr><td>Memory management</td><td>Commonly uses <code>malloc()</code> and <code>free()</code></td><td>Supports <code>new</code>/<code>delete</code> and modern smart pointers</td></tr>
+                        <tr><td>Namespaces</td><td>No C++ namespace feature</td><td>Supports namespaces</td></tr>
+                        <tr><td>Strings</td><td>Commonly uses null-terminated character arrays</td><td>Provides <code>std::string</code> in the standard library</td></tr>
+                        <tr><td>Boolean type</td><td><code>_Bool</code> in C99 and later; <code>bool</code> via <code>&lt;stdbool.h&gt;</code> in C99–C17</td><td>Built-in <code>bool</code></td></tr>
+                        <tr><td>Typical source extension</td><td><code>.c</code></td><td><code>.cpp</code>, <code>.cc</code> or <code>.cxx</code></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p><strong>Important:</strong> C++ was influenced by C, but modern C++ is not simply “C with classes.” The languages have different rules and standard libraries. A C program may need changes before it can be compiled as C++.</p>
+        </div>
+
+        <div class="c-card">
+            <h3>26. Same Task in C and C++</h3>
+            <p>Both examples print a greeting, but they use different standard input/output facilities.</p>
+            <p><strong>C version:</strong></p>
+            <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    printf("Hello from C!\\n");
+    return 0;
+}</code></pre>
+            <p><strong>C++ version:</strong></p>
+            <pre><code>#include &lt;iostream&gt;
+
+int main() {
+    std::cout &lt;&lt; "Hello from C++!" &lt;&lt; std::endl;
+    return 0;
+}</code></pre>
+            <p>Compile the C example with a C compiler, such as <code>gcc hello.c -o hello</code>, and the C++ example with a C++ compiler, such as <code>g++ hello.cpp -o hello</code>.</p>
+        </div>
+
+        <div class="c-card">
+            <h3>27. When Is C or C++ Used?</h3>
+            <p><strong>C is often chosen for:</strong> operating-system components, embedded firmware, microcontrollers, device drivers, compilers and small systems software.</p>
+            <p><strong>C++ is often chosen for:</strong> game engines, desktop applications, graphics software, simulations, browsers and performance-intensive applications that benefit from its abstractions and libraries.</p>
+            <p>There is overlap: either language can be suitable for many systems and performance-focused projects. The best choice depends on project requirements, available libraries, platform and team experience.</p>
+        </div>
+
+        <div class="c-card">
+            <h3>28. C Revision Questions</h3>
+            <ol>
+                <li>What is the purpose of <code>#include &lt;stdio.h&gt;</code>?</li>
+                <li>What does <code>main()</code> do in a hosted C program?</li>
+                <li>What is the difference between an integer and a floating-point value?</li>
+                <li>What is the difference between a <code>while</code> loop and a <code>do-while</code> loop?</li>
+                <li>Why do C strings need a null terminator?</li>
+                <li>What does a pointer store?</li>
+                <li>Why should a program check whether <code>malloc()</code> returned <code>NULL</code>?</li>
+                <li>Give three differences between C and C++.</li>
+            </ol>
+        </div>
+
+    </section>
+
+    <!-- ========================= C++ LESSONS ========================= -->
+    <section
+        id="cpp-section"
+        class="cpp-learning">
+
+        <button
+            class="back-button"
+            onclick="closeLanguages()">
+
+            ← Back to Languages
+
+        </button>
+
+        <h2>
+            ➕ Learn C++
+        </h2>
+
+        <p>
+            Learn C++ with simple notes and examples.
+        </p>
+
+	<section class="cpp-introduction">
+  <style>
+    .cpp-introduction {
+      font-family: Arial, sans-serif;
+      line-height: 1.7;
+      color: #333;
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 25px;
+    }
+
+    .cpp-introduction h2 {
+      color: #174a7e;
+      border-bottom: 2px solid #174a7e;
+      padding-bottom: 8px;
+    }
+
+    .cpp-introduction h3 {
+      color: #23649b;
+      margin-top: 25px;
+    }
+
+    .cpp-introduction ul {
+      padding-left: 25px;
+    }
+
+    .cpp-introduction li {
+      margin-bottom: 10px;
+    }
+  </style>
+
+  <h2>Introduction to C++</h2>
+
+  <p>
+    C++ is a general-purpose, case-sensitive, free-form programming
+    language that supports procedural, object-oriented, and generic
+    programming.
+  </p>
+
+  <p>
+    C++ is regarded as a middle-level language because it combines
+    high-level and low-level language features.
+  </p>
+
+  <p>
+    C++ was developed by Bjarne Stroustrup of AT&amp;T Bell Laboratories
+    in the early 1980s and is based on the C language. The "++" is a
+    syntactic construct used in C to increment a variable. C++ was
+    intended as an incremental improvement of C.
+  </p>
+
+  <p>
+    Most C programs can be compiled using a C++ compiler, although
+    C and C++ are not completely interchangeable languages.
+  </p>
+
+  <h3>Object-Oriented Programming</h3>
+
+  <p>
+    C++ supports object-oriented programming, including the four
+    pillars of object-oriented development:
+  </p>
+
+  <ul>
+    <li>Encapsulation</li>
+    <li>Data hiding</li>
+    <li>Inheritance</li>
+    <li>Polymorphism</li>
+  </ul>
+
+  <h3>Uses of C++</h3>
+
+  <ul>
+    <li>
+      C++ is used by hundreds of thousands of programmers in
+      essentially every application domain.
+    </li>
+    <li>
+      Adobe applications such as Photoshop, Illustrator, Acrobat
+      and InDesign use C++.
+    </li>
+    <li>
+      C++ is widely used in teaching and research because it is
+      suitable for introducing basic programming concepts.
+    </li>
+    <li>
+      C++ has been used in developing operating systems,
+      applications and graphical user interfaces.
+    </li>
+    <li>
+      Companies such as Amazon, Facebook, Google, HP, IBM,
+      Microsoft, Mozilla and Nokia use C++ in various products
+      and software systems.
+    </li>
+  </ul>
+</section>
+<section class="cpp-advantages">
+
+  <style>
+    .cpp-advantages {
+      font-family: Arial, sans-serif;
+      line-height: 1.7;
+      color: #333;
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 25px;
+    }
+
+    .cpp-advantages h2 {
+      color: #174a7e;
+      border-bottom: 2px solid #174a7e;
+      padding-bottom: 8px;
+      margin-top: 30px;
+    }
+
+    .cpp-advantages li {
+      margin-bottom: 14px;
+    }
+
+    .cpp-advantages strong {
+      color: #23649b;
+    }
+  </style>
+
+  <h2>Advantages of C++</h2>
+
+  <ol>
+    <li>
+      <strong>Vendor-neutral:</strong>
+      The C++ standard is the same across platforms and compilers.
+    </li>
+
+    <li>
+      <strong>Industrial:</strong>
+      C++ has evolved to satisfy the needs of software engineers,
+      rather than focusing only on academic requirements.
+    </li>
+
+    <li>
+      <strong>Efficient:</strong>
+      It compiles into highly optimized, CPU-specific machine code
+      with little or no runtime overhead.
+    </li>
+
+    <li>
+      <strong>Multi-paradigm:</strong>
+      C++ allows the use and mixing of procedural programming,
+      object-oriented programming (OOP), generic programming,
+      functional programming and other approaches.
+    </li>
+
+    <li>
+      <strong>Statically typed:</strong>
+      C++ uses strict static typing. Much of the program's logic
+      and some calculations can be checked or performed at compile time.
+    </li>
+
+    <li>
+      <strong>Deterministic memory management:</strong>
+      The lifetime of objects can be controlled precisely.
+      This makes destructors and RAII (Resource Acquisition Is Initialization)
+      useful.
+    </li>
+  </ol>
+
+  <h2>Disadvantages of C++</h2>
+
+  <ol>
+    <li>
+      <strong>Complexity:</strong>
+      C++ is a complex language with a steep learning curve.
+      It can take considerable time to master, especially for
+      programmers familiar with C, C# or similar languages.
+    </li>
+
+    <li>
+      <strong>Undefined behavior:</strong>
+      Like C, C++ has undefined behavior. Some programming errors
+      may not be diagnosed by the compiler or runtime system.
+    </li>
+
+    <li>
+      <strong>Design flaws:</strong>
+      C++ has some historical design limitations, although many
+      have been addressed through libraries such as Boost and
+      newer language standards.
+    </li>
+
+    <li>
+      <strong>Missing built-in facilities:</strong>
+      Some facilities, such as networking, asynchronous I/O,
+      graphics and serialization, have traditionally relied on
+      external libraries. Modern C++ standards and libraries
+      provide support for many of these areas.
+    </li>
+  </ol>
+
+
+</section>
+
+<section class="cpp-hello-world">
+
+  <style>
+    .cpp-hello-world {
+      font-family: Arial, sans-serif;
+      line-height: 1.7;
+      color: #333;
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 25px;
+    }
+
+    .cpp-hello-world h2 {
+      color: #174a7e;
+      border-bottom: 2px solid #174a7e;
+      padding-bottom: 8px;
+    }
+
+    .cpp-hello-world h3 {
+      color: #23649b;
+      margin-top: 25px;
+    }
+
+    .cpp-hello-world pre {
+      background: #1e1e1e;
+      color: #f1f1f1;
+      padding: 20px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 14px;
+    }
+
+    .cpp-hello-world code {
+      font-family: Consolas, monospace;
+    }
+
+    .cpp-hello-world li {
+      margin-bottom: 13px;
+    }
+  </style>
+
+  <h2>First C++ Program: Hello World</h2>
+
+  <p>
+    The following is a simple C++ program that displays
+    the message "Hello World!" on the screen.
+  </p>
+
+  <h3>Program Code</h3>
+
+  <pre><code>/* This program prints Hello World on screen */
+
+#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    cout &lt;&lt; "Hello World!";
+    return 0;
+}</code></pre>
+
+  <h3>Program Output</h3>
+
+  <pre><code>Hello World!</code></pre>
+
+  <h3>Explanation of the Program</h3>
+
+  <ol>
+    <li>
+      <strong>/* This program ... */</strong>
+      <p>
+        The symbols <code>/*</code> and <code>*/</code> are used
+        to create comments. Comments are ignored by the compiler
+        and provide useful information to humans reading the program.
+      </p>
+    </li>
+
+    <li>
+      <strong>#include &lt;iostream&gt;</strong>
+      <p>
+        This is a preprocessor directive that tells the compiler
+        to include the input/output stream library. It provides
+        functionality for displaying and receiving data.
+      </p>
+    </li>
+
+    <li>
+      <strong>using namespace std;</strong>
+      <p>
+        Standard C++ library elements are declared within the
+        namespace called <code>std</code>. This statement allows
+        us to use standard library names, such as <code>cout</code>,
+        without writing <code>std::</code> every time.
+      </p>
+    </li>
+
+    <li>
+      <strong>main()</strong>
+      <p>
+        C++ programs begin execution from the <code>main()</code>
+        function. A complete C++ program must have exactly one
+        global main function.
+      </p>
+    </li>
+
+    <li>
+      <strong>{ }</strong>
+      <p>
+        Curly braces surround the body of a function. They contain
+        the instructions or statements that the function executes.
+      </p>
+    </li>
+
+    <li>
+      <strong>cout &lt;&lt;</strong>
+      <p>
+        <code>cout</code> is an output stream object used to display
+        information on the screen. The insertion operator
+        <code>&lt;&lt;</code> sends data to the output stream.
+      </p>
+    </li>
+
+    <li>
+      <strong>"Hello World!"</strong>
+      <p>
+        This is a string literal containing the message that will
+        be displayed on the user's screen.
+      </p>
+    </li>
+
+    <li>
+      <strong>;</strong>
+      <p>
+        A semicolon marks the end of a C++ statement.
+      </p>
+    </li>
+
+    <li>
+      <strong>return 0;</strong>
+      <p>
+        This statement ends the main function and returns zero
+        to the operating system, indicating successful execution.
+      </p>
+    </li>
+  </ol>
+
+</section>
+
+<section class="cpp-variables">
+
+  <style>
+    .cpp-variables {
+      font-family: Arial, sans-serif;
+      line-height: 1.7;
+      color: #333;
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 25px;
+    }
+
+    .cpp-variables h2 {
+      color: #174a7e;
+      border-bottom: 2px solid #174a7e;
+      padding-bottom: 8px;
+      margin-top: 30px;
+    }
+
+    .cpp-variables h3 {
+      color: #23649b;
+      margin-top: 25px;
+    }
+
+    .cpp-variables li {
+      margin-bottom: 12px;
+    }
+
+    .cpp-variables pre {
+      background: #1e1e1e;
+      color: #f1f1f1;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+
+    .cpp-variables table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+    }
+
+    .cpp-variables th,
+    .cpp-variables td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+    }
+
+    .cpp-variables th {
+      background: #174a7e;
+      color: white;
+    }
+
+    .cpp-variables tr:nth-child(even) {
+      background: #f2f5f8;
+    }
+  </style>
+
+  <h2>C++ Variables</h2>
+
+  <p>
+    A variable in C++ is a named storage location used to hold
+    information that can be accessed and modified during program
+    execution.
+  </p>
+
+  <p>
+    There are different types of variables. The data type determines
+    the kind of value a variable can store and influences its memory
+    requirements.
+  </p>
+
+  <h3>1. Variable Names</h3>
+
+  <p>
+    Variable names are also called identifiers. They are used to
+    identify variables and functions in a program.
+  </p>
+
+  <ul>
+    <li>
+      Variable names can contain letters, digits and underscores.
+    </li>
+    <li>
+      A variable name cannot begin with a digit.
+    </li>
+    <li>
+      Underscores can be used in variable names, but names beginning
+      with underscores may be reserved by the implementation.
+    </li>
+    <li>
+      C++ is case-sensitive. Therefore, <code>Akki</code> and
+      <code>akki</code> are different identifiers.
+    </li>
+  </ul>
+
+  <h3>Examples of Variable Names</h3>
+
+  <pre><code>int age;
+int studentAge;
+int student_age;
+int marks1;</code></pre>
+
+  <h3>2. Variable Types</h3>
+
+  <p>
+    C++ provides several built-in data types for storing different
+    kinds of information.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Data Type</th>
+        <th>Description</th>
+        <th>Typical Size</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>short int</td><td>Short integer</td><td>2 bytes</td></tr>
+      <tr><td>unsigned short int</td><td>Non-negative short integer</td><td>2 bytes</td></tr>
+      <tr><td>char</td><td>Character type</td><td>1 byte</td></tr>
+      <tr><td>unsigned char</td><td>Unsigned character type</td><td>1 byte</td></tr>
+      <tr><td>signed char</td><td>Signed character type</td><td>1 byte</td></tr>
+      <tr><td>int</td><td>Integer</td><td>Typically 4 bytes</td></tr>
+      <tr><td>unsigned int</td><td>Non-negative integer</td><td>Typically 4 bytes</td></tr>
+      <tr><td>long int</td><td>Long integer</td><td>4 or 8 bytes</td></tr>
+      <tr><td>unsigned long int</td><td>Unsigned long integer</td><td>4 or 8 bytes</td></tr>
+      <tr><td>float</td><td>Single-precision floating point</td><td>Typically 4 bytes</td></tr>
+      <tr><td>double</td><td>Double-precision floating point</td><td>Typically 8 bytes</td></tr>
+      <tr><td>long double</td><td>Extended floating-point type</td><td>Platform-dependent</td></tr>
+    </tbody>
+  </table>
+
+  <p>
+    <strong>Note:</strong> Actual sizes and ranges depend on the
+    C++ implementation and platform. Use <code>sizeof()</code>
+    to determine the size of a data type on your computer.
+  </p>
+
+  <h3>3. Definition, Declaration and Initialization</h3>
+
+  <p><strong>Definition:</strong> A definition creates a variable
+  and provides its storage.</p>
+
+  <p><strong>Declaration:</strong> A declaration introduces a variable's
+  name and type to the compiler.</p>
+
+  <p><strong>Initialization:</strong> Initialization gives a variable
+  its initial value when it is created.</p>
+
+  <h3>4. Variable Declaration</h3>
+
+  <p><strong>Syntax:</strong></p>
+
+  <pre><code>data_type variable_name;</code></pre>
+
+  <p><strong>Examples:</strong></p>
+
+  <pre><code>int a, b, c;
+char flag;
+float marks;</code></pre>
+
+  <h3>5. Variable Initialization</h3>
+
+  <p><strong>Syntax:</strong></p>
+
+  <pre><code>data_type variable_name = value;</code></pre>
+
+  <p><strong>Examples:</strong></p>
+
+  <pre><code>int a = 50;
+char flag = 't';
+float marks = 85.5;</code></pre>
+
+  <h3>6. External and Static Variables</h3>
+
+  <p>
+    Static and external variables have static storage duration.
+    Their initialization is performed once, before program execution
+    reaches the relevant point of use.
+  </p>
+
+  <h3>7. Automatic and Register Variables</h3>
+
+  <p>
+    Automatic variables are generally created when execution enters
+    their block. Their initialization is performed whenever their
+    declaration is executed.
+  </p>
+
+  <p>
+    The <code>register</code> keyword is historical in modern C++;
+    it no longer provides a special register-allocation guarantee.
+  </p>
+
+  <h3>8. Uninitialized Variables</h3>
+
+  <p>
+    A variable that has not been given an initial value is called
+    an uninitialized variable.
+  </p>
+
+  <p>
+    Reading an uninitialized variable can cause unpredictable
+    results or undefined behavior, depending on its type and
+    circumstances. Always initialize variables before using them.
+  </p>
+
+  <h3>Example: Initializing Variables</h3>
+
+  <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int age = 20;
+    float marks = 85.5;
+    char grade = 'A';
+
+    cout &lt;&lt; "Age: " &lt;&lt; age &lt;&lt; endl;
+    cout &lt;&lt; "Marks: " &lt;&lt; marks &lt;&lt; endl;
+    cout &lt;&lt; "Grade: " &lt;&lt; grade &lt;&lt; endl;
+
+    return 0;
+}</code></pre>
+
+  <h3>Program Output</h3>
+
+  <pre><code>Age: 20
+Marks: 85.5
+Grade: A</code></pre>
+
+</section>
+
+<section class="cpp-variable-scope">
+
+  <style>
+    .cpp-variable-scope {
+      font-family: Arial, sans-serif;
+      line-height: 1.7;
+      color: #333;
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 25px;
+    }
+
+    .cpp-variable-scope h2 {
+      color: #174a7e;
+      border-bottom: 2px solid #174a7e;
+      padding-bottom: 8px;
+    }
+
+    .cpp-variable-scope h3 {
+      color: #23649b;
+      margin-top: 25px;
+    }
+
+    .cpp-variable-scope li {
+      margin-bottom: 12px;
+    }
+
+    .cpp-variable-scope pre {
+      background: #1e1e1e;
+      color: #f1f1f1;
+      padding: 18px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+  </style>
+
+  <h2>Variable Scope in C++</h2>
+
+  <p>
+    Variable scope refers to the region of a program where a variable
+    is declared and can be accessed.
+  </p>
+
+  <p>Variables can be declared in different locations:</p>
+
+  <ul>
+    <li>
+      Inside a function or block, which creates local variables.
+    </li>
+    <li>
+      In a function's parameter list, which creates formal parameters.
+    </li>
+    <li>
+      Outside all functions, which creates global variables.
+    </li>
+  </ul>
+
+  <h3>1. Global Variables</h3>
+
+  <p>
+    Global variables are declared outside any function, usually
+    at the top of a program. They can be accessed by functions
+    within their scope.
+  </p>
+
+  <h4>Example:</h4>
+
+  <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int g; // Global variable
+
+int main()
+{
+    g = 0;
+
+    cout &lt;&lt; g;
+
+    return 0;
+}</code></pre>
+
+  <h4>Output:</h4>
+
+  <pre><code>0</code></pre>
+
+  <h3>2. Local Variables</h3>
+
+  <p>
+    Local variables are declared inside a function or block.
+    Their scope is limited to the block in which they are declared.
+    They cannot normally be accessed outside that block.
+  </p>
+
+  <h4>Example:</h4>
+
+  <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int g; // Local variable
+
+    g = 2;
+
+    cout &lt;&lt; g;
+
+    return 0;
+}</code></pre>
+
+  <h4>Output:</h4>
+
+  <pre><code>2</code></pre>
+
+  <h3>3. Formal Parameters</h3>
+
+  <p>
+    Formal parameters are variables declared in a function's
+    parameter list. They receive values or arguments when the
+    function is called.
+  </p>
+
+  <h4>Example:</h4>
+
+  <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+void display(int number)
+{
+    cout &lt;&lt; number;
+}
+
+int main()
+{
+    display(10);
+
+    return 0;
+}</code></pre>
+
+  <h4>Output:</h4>
+
+  <pre><code>10</code></pre>
+
+</section>
+
+<section class="cpp-constants">
+
+  <style>
+    .cpp-constants {
+      font-family: Arial, sans-serif;
+      line-height: 1.7;
+      color: #333;
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 25px;
+    }
+
+    .cpp-constants h2 {
+      color: #174a7e;
+      border-bottom: 2px solid #174a7e;
+      padding-bottom: 8px;
+      margin-top: 30px;
+    }
+
+    .cpp-constants h3 {
+      color: #23649b;
+      margin-top: 25px;
+    }
+
+    .cpp-constants pre {
+      background: #1e1e1e;
+      color: #f1f1f1;
+      padding: 18px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+
+    .cpp-constants table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+    }
+
+    .cpp-constants th,
+    .cpp-constants td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+    }
+
+    .cpp-constants th {
+      background: #174a7e;
+      color: white;
+    }
+
+    .cpp-constants tr:nth-child(even) {
+      background: #f2f5f8;
+    }
+
+    .cpp-constants li {
+      margin-bottom: 10px;
+    }
+  </style>
+
+  <h2>Constants and Literals in C++</h2>
+
+  <p>
+    Constants refer to fixed values in a program that cannot be
+    changed during execution. Literal values are the actual values
+    written directly into the source code.
+  </p>
+
+  <p>
+    Constants and literals can represent different basic data types.
+    They include integer literals, floating-point literals,
+    Boolean literals, character literals and string literals.
+  </p>
+
+  <h3>1. Integer Literals</h3>
+
+  <p>
+    An integer literal can be written as a decimal, octal or
+    hexadecimal constant.
+  </p>
+
+  <p>
+    A prefix specifies the number base:
+  </p>
+
+  <ul>
+    <li><strong>Decimal:</strong> No prefix (base 10).</li>
+    <li><strong>Octal:</strong> Begins with 0 (base 8).</li>
+    <li><strong>Hexadecimal:</strong> Begins with 0x or 0X (base 16).</li>
+  </ul>
+
+  <h4>Examples:</h4>
+
+  <pre><code>45       // Decimal
+0213     // Octal
+0x4b     // Hexadecimal</code></pre>
+
+  <h3>2. Floating-Point Literals</h3>
+
+  <p>
+    Floating-point literals represent numbers that contain
+    fractional or decimal values. They can be represented
+    in decimal form or exponential form.
+  </p>
+
+  <h4>Examples:</h4>
+
+  <pre><code>3.14159
+314159E-5L
+2.5
+6.02e23</code></pre>
+
+  <h3>3. Boolean Literals</h3>
+
+  <p>
+    C++ has two Boolean literals:
+  </p>
+
+  <ul>
+    <li><strong>true:</strong> Represents a true logical value.</li>
+    <li><strong>false:</strong> Represents a false logical value.</li>
+  </ul>
+
+  <h4>Example:</h4>
+
+  <pre><code>bool isStudent = true;
+bool isComplete = false;</code></pre>
+
+  <p>
+    Boolean values are represented numerically as 1 for true
+    and 0 for false when converted to integers.
+  </p>
+
+  <h3>4. Character Literals</h3>
+
+  <p>
+    A character literal represents a single character and is
+    enclosed in single quotation marks.
+  </p>
+
+  <p>Examples include:</p>
+
+  <pre><code>'x'
+'A'
+'\t'
+'\n'
+'\u02C0'</code></pre>
+
+  <h3>5. Escape Sequences</h3>
+
+  <p>
+    Escape sequences are special character combinations that
+    begin with a backslash (\). They can be used inside character
+    and string literals.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Escape Sequence</th>
+        <th>Meaning</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>\a</code></td><td>Alert (bell)</td></tr>
+      <tr><td><code>\b</code></td><td>Backspace</td></tr>
+      <tr><td><code>\f</code></td><td>Form feed</td></tr>
+      <tr><td><code>\n</code></td><td>Newline</td></tr>
+      <tr><td><code>\r</code></td><td>Carriage return</td></tr>
+      <tr><td><code>\t</code></td><td>Horizontal tab</td></tr>
+      <tr><td><code>\v</code></td><td>Vertical tab</td></tr>
+      <tr><td><code>\\</code></td><td>Backslash</td></tr>
+      <tr><td><code>\?</code></td><td>Question mark</td></tr>
+      <tr><td><code>\'</code></td><td>Single quotation mark</td></tr>
+      <tr><td><code>\"</code></td><td>Double quotation mark</td></tr>
+      <tr><td><code>\ooo</code></td><td>Character specified using an octal value</td></tr>
+      <tr><td><code>\xhh</code></td><td>Character specified using a hexadecimal value</td></tr>
+    </tbody>
+  </table>
+
+  <h3>6. String Literals</h3>
+
+  <p>
+    String literals are sequences of characters enclosed in
+    double quotation marks. They can contain ordinary characters,
+    escape sequences and universal character names.
+  </p>
+
+  <h4>Examples:</h4>
+
+  <pre><code>"hello, dear"
+
+"hello, " "dear"
+
+"hello, \
+dear"</code></pre>
+
+  <p>
+    Adjacent string literals are combined into one string.
+    A backslash at the end of a source line continues the
+    string onto the next line.
+  </p>
+
+  <h3>7. Defining Constants</h3>
+
+  <p>
+    There are two traditional ways to define constants in C++:
+  </p>
+
+  <ul>
+    <li>Using the <code>#define</code> preprocessor directive.</li>
+    <li>Using the <code>const</code> keyword.</li>
+  </ul>
+
+  <h3>Using the #define Preprocessor</h3>
+
+  <p>
+    The <code>#define</code> directive creates a macro that
+    replaces an identifier with a specified value during
+    preprocessing.
+  </p>
+
+  <p><strong>Syntax:</strong></p>
+
+  <pre><code>#define identifier value</code></pre>
+
+  <h4>Example:</h4>
+
+  <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+#define WIDTH 5
+#define LENGTH 10
+
+int main()
+{
+    cout &lt;&lt; WIDTH &lt;&lt; endl;
+    cout &lt;&lt; LENGTH &lt;&lt; endl;
+
+    return 0;
+}</code></pre>
+
+  <h3>Using the const Keyword</h3>
+
+  <p>
+    The <code>const</code> keyword declares a variable whose
+    value cannot be modified after initialization.
+  </p>
+
+  <p><strong>Syntax:</strong></p>
+
+  <pre><code>const data_type variable_name = value;</code></pre>
+
+  <h4>Example:</h4>
+
+  <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    const int LENGTH = 10;
+    const int WIDTH = 5;
+
+    cout &lt;&lt; "Length: " &lt;&lt; LENGTH &lt;&lt; endl;
+    cout &lt;&lt; "Width: " &lt;&lt; WIDTH &lt;&lt; endl;
+
+    return 0;
+}</code></pre>
+
+  <h3>Program Output</h3>
+
+  <pre><code>Length: 10
+Width: 5</code></pre>
+
+  </section>
+  
+<!-- C++ section ends here -->
+</section><!-- close original C++ lesson section -->
+
+<section id="comments" class="comments-section">
+    <h2>💬 Comments</h2>
+
+    <p>Share your thoughts below.</p>
+
+    <div class="comment-form">
+        <input type="text" id="commentName" placeholder="Your name">
+
+        <textarea id="commentText"
+                  placeholder="Write your comment..."
+                  rows="5"></textarea>
+
+        <button onclick="postComment()">💬 Post Comment</button>
+    </div>
+
+    <h3>Recent Comments</h3>
+    <div id="commentsList"></div>
+</section>
+
+<!-- About comes after Comments -->
+
+    <!-- =========================
+         ABOUT
+         ========================= -->
+
+    <section id="about">
+
+        <h2>
+            About OneSprogram
+        </h2>
+
+        <p>
+            OneSprogram is a learning website designed
+            to help beginners understand programming
+            languages through simple explanations
+            and examples.
+        </p>
+
+    </section>
+
+
+
+    <!-- ==================================================
+         JAVASCRIPT
+         ================================================== -->
+
+    <script>
+
+        /* =========================
+           OPEN LANGUAGE
+           ========================= */
+
+
+function openLanguage(sectionId) {
+    const lessonIds = [
+        "python-section",
+        "javascript-section",
+        "c-section",
+        "cpp-section"
+    ];
+
+    document.querySelectorAll(
+        ".python-learning, .javascript-learning, .c-learning, .cpp-learning"
+    ).forEach(section => section.classList.remove("active"));
+
+    const target = document.getElementById(sectionId);
+
+    if (!lessonIds.includes(sectionId) || !target) {
+        console.error("Programming lesson section not found:", sectionId);
+        return;
+    }
+
+    target.classList.add("active");
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function closeLanguages() {
+    document.querySelectorAll(
+        ".python-learning, .javascript-learning, .c-learning, .cpp-learning"
+    ).forEach(section => section.classList.remove("active"));
+
+    const languages = document.getElementById("languages");
+    if (languages) {
+        languages.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+}
+
+function openSecurityLesson() {
+    const menu = document.getElementById("ethical-hacking");
+    const lesson = document.getElementById("linux-security-section");
+
+    if (!menu || !lesson) {
+        console.error("Ethical Hacking menu or Linux Security lesson is missing.");
+        return;
+    }
+
+    menu.style.display = "none";
+    lesson.style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function closeSecurityLesson() {
+    const menu = document.getElementById("ethical-hacking");
+    const lesson = document.getElementById("linux-security-section");
+
+    if (!menu || !lesson) return;
+
+    lesson.style.display = "none";
+    menu.style.display = "block";
+    menu.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+                /* =========================
+           PYTHON SEARCH
+           ========================= */
+
+        function filterPython() {
+
+            let input =
+                document.getElementById("pythonFilter");
+
+            let filter =
+                input.value.toLowerCase();
+
+            let cards =
+                document.querySelectorAll(".python-card");
+
+
+            cards.forEach(function(card) {
+
+                if (
+                    card.innerText
+                        .toLowerCase()
+                        .includes(filter)
+                ) {
+
+                    card.style.display = "";
+
+                } else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+        }
+
+
+
+        /* =========================
+           JAVASCRIPT SEARCH
+           ========================= */
+
+        function filterJavaScript() {
+
+            let input =
+                document.getElementById("jsFilter");
+
+            let filter =
+                input.value.toLowerCase();
+
+            let cards =
+                document.querySelectorAll(".js-card");
+
+
+            cards.forEach(function(card) {
+
+                if (
+                    card.innerText
+                        .toLowerCase()
+                        .includes(filter)
+                ) {
+
+                    card.style.display = "";
+
+                } else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+        }
+
+
+
+        /* =========================
+           C SEARCH
+           ========================= */
+
+        function filterC() {
+
+            let input =
+                document.getElementById("cFilter");
+
+            let filter =
+                input.value.toLowerCase();
+
+            let cards =
+                document.querySelectorAll(".c-card");
+
+
+            cards.forEach(function(card) {
+
+                if (
+                    card.innerText
+                        .toLowerCase()
+                        .includes(filter)
+                ) {
+
+                    card.style.display = "";
+
+                } else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+        }
+
+
+
+        /* =========================
+           COPY CODE
+           ========================= */
+
+        function copyCode(button) {
+
+            let container =
+                button.parentElement;
+
+            let code =
+                container.querySelector("code");
+
+
+            if (!code) {
+
+                return;
+
+            }
+
+
+            navigator.clipboard
+                .writeText(code.innerText)
+                .then(function() {
+
+                    button.innerText =
+                        "✅ Copied!";
+
+
+                    setTimeout(function() {
+
+                        button.innerText =
+                            "📋 Copy Code";
+
+                    }, 1500);
+
+                })
+                .catch(function() {
+
+                    button.innerText =
+                        "❌ Copy failed";
+
+                });
+
+        }
+/* =========================
+   COMMENTS SYSTEM
+   ========================= */
+
+let comments =
+    JSON.parse(localStorage.getItem("onesprogramComments")) || [];
+
+
+/* Display comments */
+
+function displayComments() {
+
+    const commentsList =
+        document.getElementById("commentsList");
+
+    commentsList.innerHTML = "";
+
+
+    comments.forEach(function(comment) {
+
+        const commentDiv =
+            document.createElement("div");
+
+        commentDiv.className = "comment";
+
+
+        commentDiv.innerHTML = `
+            <h4>👤 ${escapeHTML(comment.name)}</h4>
+
+            <p>
+                ${escapeHTML(comment.text)}
+            </p>
+
+            <div class="comment-date">
+                ${comment.date}
+            </div>
+        `;
+
+
+        commentsList.appendChild(commentDiv);
+
+    });
+
+}
+
+
+/* Post a comment */
+
+function postComment() {
+
+    const nameInput =
+        document.getElementById("commentName");
+
+    const textInput =
+        document.getElementById("commentText");
+
+
+    const name =
+        nameInput.value.trim();
+
+    const text =
+        textInput.value.trim();
+
+
+    if (name === "" || text === "") {
+
+        alert("Please enter your name and comment.");
+
+        return;
+
+    }
+
+
+    const newComment = {
+
+        name: name,
+
+        text: text,
+
+        date: new Date().toLocaleString()
+
+    };
+
+
+    comments.unshift(newComment);
+
+
+    localStorage.setItem(
+        "onesprogramComments",
+        JSON.stringify(comments)
+    );
+
+
+    nameInput.value = "";
+
+    textInput.value = "";
+
+
+    displayComments();
+
+}
+
+
+/* Prevent HTML from being inserted into comments */
+
+function escapeHTML(text) {
+
+    const div =
+        document.createElement("div");
+
+    div.textContent = text;
+
+    return div.innerHTML;
+
+}
+
+
+/* Load comments when page opens */
+
+displayComments();
+    </script>
+<!-- AI CHATBOT -->
+<section id="ai-chat" class="ai-chat-section">
+    <h2>🤖 OneS AI Assistant</h2>
+    <p>Ask questions about programming and get help.</p>
+
+    <div id="chatBox" class="chat-box">
+        <div class="bot-message">
+            Hello! 👋 I'm OneS AI. Ask me a programming question.
+        </div>
+    </div>
+
+    <div class="chat-input-area">
+        <input
+            type="text"
+            id="userMessage"
+            placeholder="Ask a programming question..."
+            onkeydown="if(event.key === 'Enter') sendMessage()"
+        >
+<script>
+async function sendMessage() {
+    const input = document.getElementById("userMessage");
+    const chatBox = document.getElementById("chatBox");
+
+    const message = input.value.trim();
+
+    if (!message) return;
+
+    chatBox.innerHTML += `
+        <div class="user-message">${message}</div>
+    `;
+
+    input.value = "";
+
+    const thinking = document.createElement("div");
+    thinking.className = "bot-message";
+    thinking.textContent = "Thinking... 🤖";
+    chatBox.appendChild(thinking);
+
+    try {
+        const response = await fetch("fetch("http://localhost:3000/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message: message
+            })
+        });
+
+        const data = await response.json();
+
+        thinking.textContent = data.reply || "Sorry, I couldn't answer.";
+
+    } catch (error) {
+        thinking.textContent =
+            "Sorry, I couldn't connect to OneS AI.";
+        console.error(error);
+    }
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+</script>
+    </div>
+</section>
+<script>
+async function sendMessage() {
+    const input = document.getElementById("userMessage");
+    const chatBox = document.getElementById("chatBox");
+
+    const message = input.value.trim();
+
+    if (!message) return;
+
+    // Show user's message
+    chatBox.innerHTML += `
+        <div class="user-message">
+            ${message}
+        </div>
+    `;
+
+    input.value = "";
+
+    // Temporary response
+    chatBox.innerHTML += `
+        <div class="bot-message">
+            please wait... 🤖
+        </div>
+    `;
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    // We will connect this to the AI backend next.
+}
+</script>
+
+<!-- =========================
+         FOOTER
+         ========================= -->
+
+    <footer>
+
+        <p>
+            © 2026 OneSprogram |
+            Learn. Code. Build. 🚀
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
+```

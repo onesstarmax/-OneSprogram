@@ -510,4 +510,221 @@ footer {
     font-size: 13px;
     color: #777;
     margin-top: 10px;
+
+/* ETHICAL HACKING SECTION */
+
+.ethical-section {
+    margin: 40px 20px;
+    padding: 20px;
+}
+
+.ethical-section h2 {
+    color: #0066cc;
+    text-align: center;
+    border-bottom: 2px solid #0066cc;
+    padding-bottom: 12px;
+}
+
+.ethical-section > p {
+    text-align: center;
+    color: #555;
+    margin-bottom: 25px;
+}
+
+.ethical-section .language-container {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.ethical-section .language-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+.ethical-section .language-card h3 {
+    color: #222;
+}
+
+.ethical-section .language-card p {
+    color: #666;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.ethical-section .language-card a {
+    display: inline-block;
+    background: #222;
+    color: white;
+    text-decoration: none;
+    padding: 9px 15px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.ethical-section .language-card a:hover {
+    background: #0066cc;
+}
+.ethical-hacking {
+    padding: 20px;
+    text-align: center;
+}
+
+.hacking-box {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.hacking-box h3 {
+    color: #0866d6;
+    margin-bottom: 20px;
+}
+
+.hacking-btn {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    margin: 12px auto;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    background: #171717;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.hacking-btn:hover {
+    background: #0866d6;
+
+/* ETHICAL HACKING SECTION */
+
+.ethical-hacking {
+    padding: 20px;
+    text-align: center;
+}
+
+.hacking-box {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.hacking-box h3 {
+    color: #0866d6;
+    margin-bottom: 20px;
+}
+
+.hacking-btn {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    margin: 12px auto;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    background: #171717;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.hacking-btn:hover {
+    background: #0866d6;
+}
+
+/* LINUX SECURITY LEARNING */
+
+.security-learning {
+    display: none;
+    padding: 30px 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.security-learning h2 {
+    text-align: center;
+    margin: 25px 0 10px;
+}
+
+.security-learning > p {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.security-card {
+    background: white;
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.security-card h3 {
+    color: #0866d6;
+    margin-bottom: 15px;
+}
+
+.security-card h4 {
+    margin-top: 20px;
+}
+
+.security-card pre {
+    background: #171717;
+    color: #00ff88;
+    padding: 18px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.security-card ul,
+.security-card ol {
+    padding-left: 25px;
+    line-height: 1.9;
+}
+
+.security-card code {
+    font-family: monospace;
+}
+.security-learning {
+    display: none;
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.security-learning.active {
+    display: block;
+}
+
+.security-card {
+    background: white;
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.security-card h3 {
+    color: #0866d6;
+}
+
+.security-card pre {
+    background: #171717;
+    color: #00ff88;
+    padding: 18px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
 }
